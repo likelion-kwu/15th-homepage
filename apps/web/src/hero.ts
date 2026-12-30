@@ -43,7 +43,7 @@ function draw(dt: number) {
     '%) rotate(' +
     sway * grip +
     'rad)'
-  rig.style.setProperty('--open', -28 * (1 - grip) + 'deg')
+  rig.style.setProperty('--grip', String(grip))
   rig.style.setProperty('--rest', 66 * (1 - grip) * (1 - drop) + '%')
 }
 function tick(now: number) {
@@ -67,7 +67,8 @@ function toggle(value: boolean) {
   motion.setAttribute('aria-pressed', String(play))
   if (!play) {
     elapsed = 3
-    rig.removeAttribute('style')
+    rig.style.transform = 'none'
+    for (const key of ['--swing', '--rest', '--grip']) rig.style.removeProperty(key)
   }
   wake()
 }

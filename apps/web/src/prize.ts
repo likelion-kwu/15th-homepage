@@ -3,6 +3,23 @@ const prize = document.querySelector<HTMLCanvasElement>('.prize')!
 const pen = prize.getContext('2d')!
 const atlas = new Image()
 const index = Math.floor(Math.random() * 8)
+// Head centre (% of tile), jaw angle and resting tilt (degrees).
+const grips = [
+  [57.5, 21, 2, -4], // lion
+  [55, 22, 6, -3], // dragon
+  [56, 21, -4, -3], // hedgehog
+  [66, 28, 16, -12], // duck
+  [51, 24, 8, 0], // droplet
+  [54, 23, 5, -4], // wolf
+  [53, 21, -5, -2], // blossom
+  [58, 32, 0, -5], // sprout
+]
+const [x, y, close, tilt] = grips[index]
+prize.parentElement!.style.setProperty('--close', close + 'deg')
+prize.style.left = 50 - x + '%'
+prize.style.top = 22 - y + '%'
+prize.style.transformOrigin = x + '% ' + y + '%'
+prize.style.setProperty('--tilt', tilt + 'deg')
 atlas.onload = () => {
   const w = atlas.width / 4,
     h = atlas.height / 2

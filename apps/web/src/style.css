@@ -555,12 +555,7 @@ h1 {
   order: 3;
   margin-top: 1.2vw;
 }
-h1 svg {
-  display: block;
-  width: 100%;
-  max-height: 18svh;
-  overflow: visible;
-}
+
 
 .base {
   bottom: 3%;
@@ -879,7 +874,7 @@ footer {
   overflow: visible;
 }
 .finger {
-  transform: rotate(var(--open, 0deg));
+  transform: rotate(calc(-28deg + (28deg + var(--close, 0deg)) * var(--grip, 1)));
 }
 .hero {
   bottom: 11%;
@@ -1113,8 +1108,7 @@ footer {
   filter: drop-shadow(1px 3px 4px #01011880);
 }
 .prize {
-  transform-origin: 50% 14%;
-  transform: rotate(var(--swing, 0rad));
+  transform: rotate(calc(var(--tilt, 0deg) + var(--swing, 0rad)));
 }
 .subpage header {
   background: #080815f5;

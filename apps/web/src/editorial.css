@@ -85,8 +85,53 @@ header.light .pill {
   line-height: 1.32;
   font-weight: 540;
 }
-h1 svg {
-  max-height: 13svh;
+.hero h1 { position: relative; isolation: isolate; text-align: center; margin-top: 0; }
+.scene .hero h1:before {
+  content: '';
+  position: absolute;
+  inset: -8% -5% -65%;
+  z-index: -1;
+  background: radial-gradient(#ff8d80 1px, transparent 1.5px) center/5px 5px;
+  mask-image:
+    linear-gradient(transparent, #0009 14%, #0007 35%, transparent 92%),
+    linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
+  mask-composite: intersect;
+}
+.hero h1 span {
+  display: block;
+  font:
+    760 min(16vw, 13svh)/1.08 'SUIT Variable',
+    sans-serif;
+  letter-spacing: 0.07em;
+  color: #ffdda0;
+  text-shadow:
+    0 0 8px #ff942d,
+    0 0 20px #ff4124;
+  mask-image: radial-gradient(white 61%, transparent 70%);
+  mask-size: clamp(2.5px, 0.32vw, 4px) clamp(2.5px, 0.32vw, 4px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .hero h1 span {
+    animation: glow 6.7s infinite;
+  }
+}
+@keyframes glow {
+  0%,
+  5%,
+  8%,
+  11%,
+  75%,
+  78%,
+  100% {
+    opacity: 1;
+  }
+  6%,
+  10% {
+    opacity: 0.54;
+  }
+  76% {
+    opacity: 0.72;
+  }
 }
 .base {
   bottom: 1.5%;
