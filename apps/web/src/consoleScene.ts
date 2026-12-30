@@ -39,25 +39,17 @@ export function init(
     dark = paint(0x18152b, 0.42),
     orange = paint(0xff4204, 0.29, 0.16),
     purple = paint(0x7542ff, 0.36)
-  const pieces: { mesh: T.Mesh; home: T.Vector3; dir: T.Vector3 }[] = []
   function add(
     g: T.BufferGeometry,
     m: T.Material,
     x: number,
     y: number,
     z: number,
-    depth = 0,
     parent: T.Object3D = body,
   ) {
     const mesh = new T.Mesh(g, m)
     mesh.position.set(x, y, z)
     parent.add(mesh)
-    if (depth)
-      pieces.push({
-        mesh,
-        home: mesh.position.clone(),
-        dir: new T.Vector3(x * 0.18, y * 0.35, depth),
-      })
     return mesh
   }
   function box(
@@ -69,15 +61,14 @@ export function init(
     x: number,
     y: number,
     z: number,
-    depth = 0,
   ) {
-    return add(new RoundedBoxGeometry(w, h, d, 4, r), m, x, y, z, depth)
+    return add(new RoundedBoxGeometry(w, h, d, 4, r), m, x, y, z)
   }
-  box(5.85, 2.86, 0.54, 0.27, purple, 0, 0, -0.21, -1.3)
-  box(5.87, 2.88, 0.15, 0.075, chrome, 0, 0, 0.02, -0.65)
+  box(5.85, 2.86, 0.54, 0.27, purple, 0, 0, -0.21)
+  box(5.87, 2.88, 0.15, 0.075, chrome, 0, 0, 0.02)
   box(5.9, 2.91, 0.54, 0.27, pearl, 0, 0, 0.33)
-  box(3.48, 2.45, 0.16, 0.08, chrome, 0, 0, 0.61, 0.52)
-  box(3.39, 2.36, 0.15, 0.075, dark, 0, 0, 0.66, 0.64)
+  box(3.48, 2.45, 0.16, 0.08, chrome, 0, 0, 0.61)
+  box(3.39, 2.36, 0.15, 0.075, dark, 0, 0, 0.66)
   const display = document.createElement('canvas')
   display.width = 240
   display.height = 150
@@ -91,7 +82,6 @@ export function init(
     0,
     0,
     0.741,
-    0.8,
   )
   function pixels(t: number) {
     const grad = ctx.createLinearGradient(0, 0, 0, 150)
@@ -122,11 +112,11 @@ export function init(
     ctx.textAlign = 'center'
     for (let j = 4; j >= 0; j--) {
       ctx.fillStyle = j ? '#fd5315' : '#fff7e7'
-      ctx.fillText(progress > 0.5 ? 'KWU' : 'START', 120, 84 + j, 209)
+      ctx.fillText('START', 120, 84 + j, 209)
     }
     ctx.font = 'bold 12px monospace'
     ctx.fillStyle = '#ffc8a6'
-    ctx.fillText(progress > 0.5 ? 'LIKELION 15TH' : '▶ PRESS PLAY', 120, 110)
+    ctx.fillText('▶ PRESS PLAY', 120, 110)
     ctx.textAlign = 'left'
     for (let i = 0; i < 240; i += 8) {
       ctx.fillStyle = '#9166ff'
@@ -137,29 +127,17 @@ export function init(
     tex.needsUpdate = true
   }
   function knob(x: number, y: number, r: number, m: T.Material) {
-    add(
-      new T.CylinderGeometry(r, r, 0.08, 48),
-      dark,
-      x,
-      y,
-      0.6,
-      0.22,
-    ).rotation.x = Math.PI / 2
-    add(
-      new T.CapsuleGeometry(r * 0.82, 0.045, 8, 40),
-      m,
-      x,
-      y,
-      0.715,
-      1.35,
-    ).scale.z = 0.68
+    add(new T.CylinderGeometry(r, r, 0.08, 48), dark, x, y, 0.6).rotation.x =
+      Math.PI / 2
+    add(new T.CapsuleGeometry(r * 0.82, 0.045, 8, 40), m, x, y, 0.715).scale.z =
+      0.68
   }
   knob(2.12, -0.14, 0.265, orange)
   knob(2.57, 0.17, 0.265, orange)
-  box(0.89, 0.315, 0.22, 0.065, dark, -2.31, 0.04, 0.69, 1.22)
-  box(0.315, 0.89, 0.221, 0.065, dark, -2.31, 0.04, 0.69, 1.22)
+  box(0.89, 0.315, 0.22, 0.065, dark, -2.31, 0.04, 0.69)
+  box(0.315, 0.89, 0.221, 0.065, dark, -2.31, 0.04, 0.69)
   for (const side of [-1, 1]) {
-    box(0.94, 0.23, 0.39, 0.1, orange, side * 2, 1.46, -0.12, -0.9)
+    box(0.94, 0.23, 0.39, 0.1, orange, side * 2, 1.46, -0.12)
     for (let j = -2; j <= 2; j++)
       box(
         0.043,
@@ -170,7 +148,6 @@ export function init(
         side * 2.29 + j * 0.115,
         -0.87,
         0.6,
-        0.12,
       ).rotation.z = -0.28
     for (const y of [-1.12, 1.12]) knob(side * 2.64, y, 0.069, chrome)
   }
@@ -210,7 +187,7 @@ export function init(
     [4.15, -0.37, 0.17],
     [-4.48, 0.83, 0.18],
   ].map(([x, y, s], i) => {
-    const star = add(spark(), i === 1 ? orange : chrome, x, y, 1, 0, scene)
+    const star = add(spark(), i === 1 ? orange : chrome, x, y, 1, scene)
     star.scale.setScalar(s)
     return star
   })
@@ -219,7 +196,8 @@ export function init(
     t = 0,
     last = 0,
     frame = 0,
-    progress = 0
+    tx = 0,
+    ty = 0
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6))
@@ -230,23 +208,15 @@ export function init(
     render()
   }
   window.addEventListener('pointermove', (e) => {
-    mx = e.clientX / innerWidth - 0.5
-    my = e.clientY / innerHeight - 0.5
+    if (e.pointerType === 'touch') return
+    tx = e.clientX / innerWidth - 0.5
+    ty = e.clientY / innerHeight - 0.5
   })
-  const start = document.querySelector<HTMLElement>('.start')!
   function render() {
-    const p = progress
-    start.style.visibility = p > 0.45 ? 'hidden' : 'visible'
-    body.rotation.set(
-      -0.21 + my * 0.34 + 0.58 * p,
-      -0.31 + mx * 0.46 + Math.sin(t * 0.58) * 0.11 - 0.98 * p,
-      0.24 + Math.sin(t * 0.75) * 0.04 - 0.53 * p,
-    )
+    body.rotation.set(-0.21 + my * 0.5, -0.31 + mx * 0.78, 0.24 + mx * 0.08)
     body.position.y =
       (camera.aspect < 0.85 ? 0.065 : 0.084) * camera.position.z * 0.55 -
       Math.sin(t * 1.35) * 0.07
-    for (const { mesh, home, dir } of pieces)
-      mesh.position.copy(home).addScaledVector(dir, p)
     stars.forEach((s, i) => {
       if (camera.aspect < 1.1) {
         s.position.x = [-2.5, 2.32, 3.12, -3.28][i]
@@ -261,11 +231,7 @@ export function init(
           body.position.y +
           Math.sin(t * 1.6 + i) * 0.14
       }
-      s.rotation.set(
-        0.21,
-        Math.sin(t + i) * 0.64 + t * 0.25 + p * 3,
-        i * 0.42 - 0.28,
-      )
+      s.rotation.set(0.21, Math.sin(t + i) * 0.64 + t * 0.25, i * 0.42 - 0.28)
     })
     pixels(t)
     renderer.render(scene, camera)
@@ -276,10 +242,8 @@ export function init(
     const ease = 1 - Math.exp(-Math.min(500, now - last) / 100)
     t += Math.min(0.05, (now - last) / 1000)
     last = now
-    progress +=
-      (T.MathUtils.clamp(scrollY / (canvas.clientHeight * 0.54), 0, 1) -
-        progress) *
-      ease
+    mx += (tx - mx) * ease
+    my += (ty - my) * ease
     render()
     frame = requestAnimationFrame(loop)
   }

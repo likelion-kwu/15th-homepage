@@ -9,7 +9,7 @@
   background: black;
   color: #fafafa;
   font-family: 'Pretendard Variable', sans-serif;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 75px;
   word-break: keep-all;
 }
@@ -242,7 +242,7 @@ summary svg {
   flex-shrink: 0;
   transition: transform 0.3s;
 }
-details[open] svg {
+details[open] > summary svg {
   transform: rotate(45deg);
   color: var(--accent);
 }
@@ -435,22 +435,6 @@ footer a {
 #about > p {
   width: 55%;
 }
-aside {
-  display: flex;
-  gap: 5%;
-  grid-column: 1/-1;
-  align-items: center;
-  border-top: 1px solid #333;
-  padding-top: 60px;
-}
-.grid aside img {
-  width: 29%;
-  border-radius: 12px;
-}
-aside p {
-  margin-top: 16px;
-  max-width: 680px;
-}
 @media (min-width: 721px) and (max-width: 1024px) {
   .orbit {
     top: 18%;
@@ -464,14 +448,6 @@ aside p {
   }
   #about > p {
     width: 100%;
-  }
-  aside {
-    display: block;
-    padding-top: 32px;
-  }
-  .grid aside img {
-    width: 100%;
-    margin-bottom: 24px;
   }
   .kicker {
     font-size: 10px;
@@ -546,18 +522,7 @@ aside p {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .orbit svg {
-    animation: spin 30s linear infinite;
-  }
-  body:has(#motion[aria-pressed='false']) .orbit svg {
-    animation-play-state: paused;
-  }
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  .block.visible > * {
+  .block.visible > p {
     animation: enter 0.75s both;
   }
   @keyframes enter {
@@ -581,11 +546,11 @@ aside p {
 }
 
 #home {
-  height: 155svh;
+  height: 100svh;
 }
 .scene {
   height: 100svh;
-  position: sticky;
+  position: relative;
   top: 0;
   overflow: hidden;
   background:
@@ -743,9 +708,7 @@ dd {
     background-size: 157vw;
   }
 }
-body:has(#motion[aria-pressed='false']) #home {
-  height: 100svh;
-}
+
 .start {
   position: absolute;
   left: 50%;
@@ -789,6 +752,344 @@ body:has(#motion[aria-pressed='false']) #home {
       );
   }
 }
-#home:has(.stage:not(.ready)) {
-  height: 100svh;
+
+.tape {
+  overflow: hidden;
+  display: flex;
+  background: #190f34;
+  border-block: 1px solid #a58aff66;
+  font: 900 clamp(32px, 5vw, 120px)/1 'Pretendard Variable';
+  letter-spacing: -0.05em;
+}
+.tape div {
+  flex: none;
+  min-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 0.68em;
+  padding: 0.44em 0 0.44em 0.68em;
+}
+.pixel {
+  width: 1em;
+  filter: drop-shadow(0 0.07em #6123aa);
+}
+#about,
+#team {
+  background:
+    radial-gradient(ellipse at 77% 32%, #35207866, transparent 46%), #090713;
+}
+.orbit {
+  top: 12%;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(#ff47174d, transparent 67%),
+    radial-gradient(#ac92ff55 1px, transparent 1.5px) center/13px 13px;
+  mask-image: radial-gradient(black 50%, transparent 73%);
+}
+.orbit .pixel {
+  width: 52%;
+  filter: drop-shadow(0 9px #501275) drop-shadow(0 0 28px #ff430170);
+}
+.orbit .pixel + svg {
+  position: absolute;
+  width: 13%;
+  top: 12%;
+  right: 20%;
+}
+.orbit .pixel:last-child {
+  width: 9%;
+  top: 70%;
+  left: 13%;
+}
+.steps {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.steps article,
+.grid article > button {
+  border: 1px solid #a999ff33;
+  background: linear-gradient(135deg, #241e39, #100e1c);
+  border-radius: 20px;
+  padding: clamp(18px, 2vw, 32px);
+  transition:
+    border-color 0.3s,
+    translate 0.35s;
+}
+.steps article:hover,
+.grid article > button:hover {
+  translate: 0 -6px;
+  border-color: #aa89ff;
+}
+.steps .pixel {
+  display: block;
+  width: 48px;
+  margin: 40px 0 22px;
+}
+.steps p,
+.grid article > button p {
+  font-size: 16px;
+  color: #cfcade;
+}
+.steps h3 {
+  font-size: clamp(21px, 1.8vw, 32px);
+}
+small,
+.edition,
+.base,
+.kicker,
+.filter button {
+  font-family: Consolas, monospace;
+}
+h2 {
+  font-family: 'Pretendard Variable', sans-serif;
+  font-weight: 950;
+  letter-spacing: -0.048em;
+}
+h2 .word,
+h2 .word span {
+  display: inline-block;
+  color: inherit;
+}
+h2 .word span {
+  transition:
+    color 0.25s,
+    translate 0.25s;
+}
+h2 .word span:hover {
+  color: #bc9cff;
+  translate: 0 -0.09em;
+}
+#tracks,
+#faq {
+  background: #07060d;
+}
+#tracks > details[open] > summary,
+#faq details[open] summary {
+  color: #bca6ff;
+}
+#tracks .lessons summary {
+  font-size: 18px;
+  padding: 20px 0;
+  color: #c5aaff;
+}
+.lessons {
+  margin-top: 25px;
+}
+.lessons ol,
+.features ul {
+  padding-left: 21px;
+}
+li::marker {
+  color: #ff7133;
+}
+li {
+  line-height: 1.6;
+}
+#projects {
+  background: linear-gradient(#170f30, #08070f 700px);
+}
+.grid {
+  gap: 24px;
+}
+.grid article > button {
+  height: 100%;
+  padding: 12px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.grid article > button :is(h3, p) {
+  padding-inline: 12px;
+}
+.grid article > button h3 svg {
+  color: #ff8048;
+}
+.grid article > button div {
+  background: #19142a;
+}
+.grid button img {
+  object-fit: contain;
+}
+.mag {
+  margin-top: 48px;
+}
+.mag span {
+  margin-left: auto;
+}
+.mag article {
+  max-width: 800px;
+  margin: auto;
+}
+.mag p,
+.mag h4 {
+  max-width: none;
+  margin: 20px 0;
+}
+.mag h4 {
+  font-size: 22px;
+  color: #c5aaff;
+  margin-top: 46px;
+}
+.album {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.album figure:first-child {
+  grid-column: 1/-1;
+}
+.album img {
+  width: 100%;
+  border-radius: 14px;
+}
+figcaption {
+  color: #ccc;
+  margin: 10px 0;
+}
+.pending {
+  align-content: center;
+  gap: 20px;
+}
+.pending svg {
+  width: 44px;
+}
+#recruit {
+  background:
+    radial-gradient(ellipse at 24% 122%, #ff641e, transparent 50%),
+    radial-gradient(ellipse at 80% 120%, #643bdf, transparent 62%), #0a0814;
+}
+@media (max-width: 1080px) {
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 720px), (max-aspect-ratio: 4/5) {
+  .orbit {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 62%;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .steps .pixel {
+    float: right;
+    width: 36px;
+    margin: 0;
+  }
+  .steps h3 {
+    margin-top: 12px;
+  }
+  .row {
+    gap: 12px;
+  }
+  .mag summary {
+    font-size: 17px;
+  }
+  .album {
+    grid-template-columns: 1fr;
+  }
+  h2 {
+    font-size: min(15vw, 90px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tape div {
+    animation: run 23s linear infinite;
+  }
+  @keyframes run {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  .orbit .pixel,
+  .pending .pixel,
+  .steps .pixel {
+    animation: bob 2.3s ease-in-out infinite alternate;
+  }
+  .orbit .pixel + svg,
+  .steps article:nth-child(even) .pixel {
+    animation-delay: -1.4s;
+  }
+  @keyframes bob {
+    to {
+      transform: translateY(-10px) rotate(6deg);
+    }
+  }
+  .visible h2 .word span {
+    animation: rise 0.72s cubic-bezier(0.16, 0.8, 0.24, 1) var(--delay) both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.55em) rotate(7deg);
+      filter: blur(7px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+  :is(.grid, .steps, .community) > .visible,
+  details.visible > summary,
+  details[open] > .info,
+  details[open] > p {
+    animation: enter 0.65s both;
+  }
+  :is(.grid, .steps, .community) > .visible:nth-child(even) {
+    animation-delay: 0.1s;
+  }
+  .motion-off body * {
+    animation: none !important;
+  }
+}
+footer {
+  flex-wrap: wrap;
+  gap: 20px;
+}
+#tracks > details {
+  position: relative;
+}
+.track-art {
+  position: absolute;
+  right: 3%;
+  top: 100px;
+  width: 24%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+  background:
+    radial-gradient(#632b9455, transparent 68%),
+    radial-gradient(#a282fe50 1px, transparent 1px) center/12px 12px;
+  min-height: 190px;
+}
+.track-art .pixel {
+  width: 86px;
+}
+.track-art span {
+  font: bold 13px monospace;
+  letter-spacing: 0.2em;
+  color: #ffd5ae;
+}
+#tracks .info {
+  width: 65%;
+}
+@media (max-width: 850px) {
+  #tracks .info {
+    width: 100%;
+  }
+  .track-art {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  details[open] .track-art .pixel {
+    animation: bob 1.9s ease-in-out infinite alternate;
+  }
 }

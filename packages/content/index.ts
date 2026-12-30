@@ -1,3 +1,5 @@
+import records from './records.json'
+export const { curriculum, magazine } = records
 import archive from './archive.json'
 
 export const instagram = 'https://www.instagram.com/likelion_kwangwoon/'
@@ -64,7 +66,10 @@ export const faq = [
   ],
 ]
 
-export type Project = (typeof archive)[number] & { repo?: string }
+export type Project = Omit<(typeof archive)[number], 'features' | 'tag'> & {
+  features?: string[]
+  tag?: string
+} & { repo?: string }
 const teams = [
   ['HEY', '전화 한 통으로 남기는 기록', '그대는그뭐냐그거다'],
   ['Filaby', '매일의 루틴과 함께 성장하는 AI 아바타', '갓생사자'],

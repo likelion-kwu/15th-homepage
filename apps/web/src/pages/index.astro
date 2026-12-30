@@ -15,12 +15,14 @@ import {
 import {
   team,
   gallery,
+  curriculum,
   instagram,
   github,
   recruit,
   tracks,
   faq,
 } from '@kwu/content'
+import Pixel from '../components/Pixel.astro'
 import Projects from '../components/Projects.astro'
 const nav = ['About', 'Tracks', 'Projects', 'Team', 'FAQ']
 const { cohort, form, notice } = recruit
@@ -120,30 +122,23 @@ const { cohort, form, notice } = recruit
           </div>
         </div>
       </section>
+      <div class="tape" aria-hidden="true">
+        {[0, 1].map(() => (
+          <div>
+            {[0, 1, 2, 3].map((n) => (
+              <>
+                <Pixel kind={n} />
+                {['BUILD', 'PLAY', 'CREATE', 'REPEAT'][n]}
+              </>
+            ))}
+          </div>
+        ))}
+      </div>
       <section id="about" class="block">
         <div class="orbit" aria-hidden="true">
-          <svg
-            viewBox="-170 -170 340 340"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.3"
-          >
-            {Array.from({ length: 52 }, (_, i) => (
-              <ellipse
-                cx="78"
-                cy="0"
-                rx="70"
-                ry="37"
-                transform={
-                  'rotate(' +
-                  (i * 360) / 52 +
-                  ') rotate(' +
-                  (i * 180) / 52 +
-                  ' 78 0)'
-                }
-              />
-            ))}
-          </svg>
+          <Pixel />
+          <Pixel kind={1} />
+          <Pixel kind={1} />
         </div>
         <div class="kicker">
           <i></i> ABOUT US
@@ -172,12 +167,18 @@ const { cohort, form, notice } = recruit
             ],
             [
               '03',
-              '해커톤',
+              '중앙 해커톤',
               '서로 다른 파트가 한 팀이 되어 기획부터 개발, 시연까지 함께해요.',
+            ],
+            [
+              '04',
+              '권역별 연합해커톤',
+              '서울 권역의 다른 대학 멤버들과 팀을 꾸려 서비스를 만들어요.',
             ],
           ].map(([num, title, detail]) => (
             <article>
-              <small>STEP {num}</small>
+              <small>STAGE {num}</small>
+              <Pixel kind={[3, 1, 2, 0][Number(num) - 1]} />
               <h3>{title}</h3>
               <p>{detail}</p>
             </article>
@@ -198,10 +199,27 @@ const { cohort, form, notice } = recruit
               <Plus />
             </summary>
             <div class="info">
+              <div class="track-art" aria-hidden="true">
+                <Pixel kind={[1, 3, 2][i]} />
+                <span>{['DESIGN', 'FRONTEND', 'BACKEND'][i]}</span>
+              </div>
               <p>{text}</p>
               {skills.map((s) => (
                 <label>{s}</label>
               ))}
+              <details class="lessons">
+                <summary>
+                  14기 커리큘럼 보기 <Plus size={18} />
+                </summary>
+                <ol>
+                  {curriculum[i].map((item) => (
+                    <li>
+                      <strong>{item.title}</strong>
+                      <p>{item.description}</p>
+                    </li>
+                  ))}
+                </ol>
+              </details>
             </div>
           </details>
         ))}
@@ -225,6 +243,7 @@ const { cohort, form, notice } = recruit
               ))
             ) : (
               <div class="pending">
+                <Pixel kind={3} />
                 <span>준비 중</span>
               </div>
             )}
@@ -240,6 +259,7 @@ const { cohort, form, notice } = recruit
               ))
             ) : (
               <div class="pending">
+                <Pixel kind={1} />
                 <span>준비 중</span>
               </div>
             )}
@@ -290,6 +310,15 @@ const { cohort, form, notice } = recruit
       </section>
     </main>
     <footer>
+      <a href="https://www.likelion-kwu.com/activities/14th-hackathon">
+        14기 회고 <ArrowUpRight size={16} />
+      </a>
+      <a href="https://www.likelion-kwu.com/">
+        14기 홈페이지 <ArrowUpRight size={16} />
+      </a>
+      <a href="mailto:kwangwoon.univ@likelion.org">
+        Email <ArrowUpRight size={16} />
+      </a>
       <strong>© LIKELION KWU</strong>
       <a href={instagram}>
         Instagram <ArrowUpRight size={16} />
@@ -319,6 +348,7 @@ const { cohort, form, notice } = recruit
           menu.focus()
         }
       })
+      import '../letters'
       const reveal = new IntersectionObserver((entries) =>
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -328,7 +358,9 @@ const { cohort, form, notice } = recruit
         }),
       )
       document
-        .querySelectorAll('.block')
+        .querySelectorAll(
+          '.block,.steps article,.grid article,#tracks>details,#faq details,.community>div',
+        )
         .forEach((block) => reveal.observe(block))
     </script>
   </body>
