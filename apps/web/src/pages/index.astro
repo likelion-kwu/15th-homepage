@@ -3,7 +3,7 @@ import Layout from '../components/Layout.astro'
 import Crane from '../components/Crane.astro'
 import About from '../components/About.astro'
 import Tracks from '../components/Tracks.astro'
-import { ArrowDown, Pause, Play } from 'lucide-astro'
+import { ArrowDown, ChevronLeft, ChevronRight, Coins } from 'lucide-astro'
 import Showcase from '../components/Showcase.astro'
 ---
 
@@ -16,27 +16,8 @@ import Showcase from '../components/Showcase.astro'
           <p>광운대학교 멋쟁이사자처럼</p>
           <strong>KWANGWOON UNIVERSITY</strong>
         </div>
-        <h1 aria-label="LIKELION KWU 15th">
-          <svg
-            preserveAspectRatio="none"
-            viewBox="0 0 1020 116"
-            aria-hidden="true"
-            fill="white"
-          >
-            <defs>
-              <linearGradient id="silver" x1="0" x2="1" y1="1" y2="0">
-                <stop stop-color="#859eff" />
-                <stop offset=".5" stop-color="#fff" />
-                <stop offset="1" stop-color="#e2ddff" />
-              </linearGradient>
-            </defs>
-            <path
-              fill="none"
-              stroke="url(#silver)"
-              stroke-width="18"
-              d="M9 0V107H128 M151 0V116 M187 0V116 M189 58H230L306 7M230 58L306 109 M467 9H330V107H467 M331 58H460 M491 0V107H614 M636 0V116 M670 9H822V107H670Z M856 116V9H861L1006 107H1011V0"
-            />
-          </svg>
+        <h1>
+          <span>LIKELION UNIV</span>
         </h1>
         <div class="edition">LIKELION KWU · 15TH GENERATION</div>
       </div>
@@ -49,13 +30,21 @@ import Showcase from '../components/Showcase.astro'
           </span>
           SCROLL DOWN
         </a>
-        <button id="motion" aria-label="애니메이션 재생" aria-pressed="true">
-          <span>
-            <Pause size={14} fill="currentColor" />
-            <Play size={14} fill="currentColor" />
-          </span>
-          MOTION
-        </button>
+        <div class="pad" role="group" aria-label="인형뽑기 조작">
+          <button data-move="-1" aria-label="왼쪽 이동">
+            <ChevronLeft />
+          </button>
+          <button data-move="1" aria-label="오른쪽 이동">
+            <ChevronRight />
+          </button>
+          <button id="lower" aria-label="집게 하강">
+            <ArrowDown />
+          </button>
+          <button id="coin">
+            <Coins size={17} /> INSERT COIN
+          </button>
+        </div>
+        <output class="result" aria-live="polite"></output>
       </div>
     </div>
   </section>

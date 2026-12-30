@@ -63,8 +63,7 @@ const slides = projects.flatMap(({ year, items }) =>
   }
   function schedule() {
     clearInterval(timer)
-    const enabled =
-      playing && !document.documentElement.classList.contains('motion-off')
+    const enabled = playing
     toggle.setAttribute('aria-pressed', String(enabled))
     if (enabled && active && !document.hidden && !rail.matches(':focus-within'))
       timer = window.setInterval(() => show(1), 3000)
@@ -76,10 +75,7 @@ const slides = projects.flatMap(({ year, items }) =>
   prev.onclick = () => move(-1)
   next.onclick = () => move(1)
   toggle.onclick = () => {
-    if (document.documentElement.classList.contains('motion-off')) {
-      document.querySelector<HTMLButtonElement>('#motion')?.click()
-      playing = true
-    } else playing = !playing
+    playing = !playing
     schedule()
   }
   rail.addEventListener('focusin', schedule)
@@ -99,10 +95,7 @@ const slides = projects.flatMap(({ year, items }) =>
     schedule()
   }
   document.addEventListener('visibilitychange', schedule)
-  new MutationObserver(schedule).observe(document.querySelector('#motion')!, {
-    attributes: true,
-    attributeFilter: ['aria-pressed'],
-  })
+
   new IntersectionObserver(([entry]) => {
     active = entry.isIntersecting
     schedule()

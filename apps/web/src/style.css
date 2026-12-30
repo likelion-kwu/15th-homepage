@@ -107,9 +107,7 @@ summary:hover,
 }
 .menu,
 .menu svg + svg,
-.open .menu svg:first-child,
-#motion[aria-pressed='true'] svg + svg,
-#motion[aria-pressed='false'] svg:first-child {
+.open .menu svg:first-child {
   display: none;
 }
 [hidden] {
@@ -854,33 +852,6 @@ footer {
     ),
     radial-gradient(ellipse at 45% 112%, #4145ff, transparent 60%);
 }
-.rig {
-  position: absolute;
-  left: 50%;
-  top: 22%;
-  width: min(43svh, 44vw);
-  aspect-ratio: 1;
-  z-index: 1;
-  pointer-events: none;
-  translate: -50% 0;
-  transform-origin: 50% -18%;
-}
-.prize,
-.claw {
-  width: 100%;
-  position: absolute;
-  inset: 0;
-}
-.prize {
-  translate: 0 var(--rest, 0%);
-  filter: drop-shadow(0 12px 20px #04011e88);
-}
-.claw {
-  overflow: visible;
-}
-.finger {
-  transform: rotate(var(--open, 0deg));
-}
 .hero {
   bottom: 11%;
   z-index: 2;
@@ -1026,10 +997,6 @@ footer {
     object-fit: cover;
     height: 100%;
   }
-  .rig {
-    width: min(82vw, 43svh);
-    top: 24%;
-  }
   .start {
     inset-inline: 18%;
   }
@@ -1108,74 +1075,6 @@ footer {
 }
 .machine {
   isolation: isolate;
-}
-.claw {
-  filter: drop-shadow(1px 3px 4px #01011880);
-}
-.torso,
-.part {
-  position: absolute;
-}
-.torso {
-  inset: 0;
-  transform-origin: 50% 44%;
-  transform: rotate(var(--joint0, 0rad));
-}
-.part {
-  background-image: url(/puppet.webp);
-  background-repeat: no-repeat;
-  transform-origin: 50% 12%;
-}
-.face {
-  width: 62%;
-  height: 57%;
-  left: 19%;
-  top: -2%;
-  background-size: 187% 194%;
-  background-position: 0 0;
-  filter: drop-shadow(0 7px 5px #4f160b70);
-}
-.belly {
-  width: 40%;
-  height: 42%;
-  left: 30%;
-  top: 39%;
-  background-size: 235% 219%;
-  background-position: 94% 9%;
-}
-.arm {
-  width: 13%;
-  height: 34%;
-  top: 45%;
-  background-size: 590% 250%;
-  filter: brightness(0.93);
-}
-.arm.left {
-  left: 26%;
-  background-position: 6.3% 91%;
-  transform: rotate(calc(9deg + var(--joint1, 0rad)));
-}
-.arm.right {
-  right: 26%;
-  background-position: 33.5% 91%;
-  transform: rotate(calc(-9deg + var(--joint2, 0rad)));
-}
-.leg {
-  width: 15%;
-  height: 29%;
-  top: 70%;
-  background-size: 525% 285%;
-  filter: brightness(0.9);
-}
-.leg.left {
-  left: 33%;
-  background-position: 63.4% 93%;
-  transform: rotate(calc(5deg + var(--joint3, 0rad)));
-}
-.leg.right {
-  right: 33%;
-  background-position: 94% 93%;
-  transform: rotate(calc(-5deg + var(--joint4, 0rad)));
 }
 .subpage header {
   background: #080815f5;

@@ -16,29 +16,36 @@ test('활동 사진 전환과 프로젝트 순환', async ({ page }) => {
   await page.locator('.slide[data-slot="0"]').click()
   await expect(page.getByRole('dialog', { name: '알콩달콩' })).toBeVisible()
 })
-test('집게 이동과 인형 관절', async ({ page }) => {
+test('인형뽑기 이동, 투입, 하강', async ({ page }) => {
   await page.goto('/')
-  const rig = page.locator('.rig')
-  await expect
-    .poll(() => rig.evaluate((el) => el.style.getPropertyValue('--rest')))
-    .toBe('0%')
-  await expect
-    .poll(
-      async () => {
-        await page.mouse.move(1100, 310)
-        return rig.evaluate((el) =>
-          Math.abs(parseFloat(el.style.getPropertyValue('--joint1'))),
-        )
-      },
-      { intervals: [50] },
-    )
-    .toBeGreaterThan(0.035)
-  const joints = await rig.evaluate((el) =>
-    Array.from({ length: 5 }, (_, i) =>
-      el.style.getPropertyValue('--joint' + i),
-    ),
+  const c = page.locator('.playfield')
+  await expect(c).toHaveAttribute('data-held', '사자')
+  const x = async () => Number(await c.getAttribute('data-x'))
+  await expect.poll(x).toBeGreaterThan(0)
+  const initial = await x()
+  await page.mouse.move(100, 250)
+  expect(await x()).toBe(initial)
+  await page.getByLabel('오른쪽 이동').hover()
+  await page.mouse.down()
+  await expect.poll(x).toBeGreaterThan(initial + 30)
+  await page.mouse.up()
+  const released = await x()
+  await expect.poll(x).toBeGreaterThan(released + 2)
+  await page.locator('#coin').click()
+  await expect(c).toHaveAttribute('data-count', '7')
+  await c.evaluate((el) => {
+    const states: string[] = []
+    new MutationObserver(() => {
+      states.push(el.getAttribute('data-state')!)
+      el.setAttribute('data-observed', states.join(' '))
+    }).observe(el, { attributeFilter: ['data-state'] })
+  })
+  await page.locator('#lower').click()
+  await expect(c).toHaveAttribute(
+    'data-observed',
+    'descending closing lifting ready',
+    { timeout: 9000 },
   )
-  expect(new Set(joints).size).toBe(5)
 })
 for (const [width, height] of [
   [320, 640],
@@ -57,10 +64,9 @@ for (const [width, height] of [
     await page.locator('.start').click()
     await expect(page).toHaveURL(/#about$/)
     await page.locator('.brand').click()
-    const motion = page.locator('#motion')
-    await expect(motion).toHaveAttribute('aria-pressed', 'false')
-    await motion.click()
-    await expect(motion).toHaveAttribute('aria-pressed', 'true')
+    await expect(
+      page.getByRole('button', { name: 'INSERT COIN' }),
+    ).toBeVisible()
     async function go(name: string) {
       if (width <= 900) await page.locator('.menu').click()
       await page.locator('nav a[href="/' + name + '"]').click()

@@ -1,7 +1,7 @@
 ﻿import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-if (!document.querySelector('.rig')) {
+{
   let smooth: Lenis | undefined
   function sync() {
     smooth?.destroy()
