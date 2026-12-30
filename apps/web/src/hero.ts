@@ -1,10 +1,63 @@
-import Lenis from 'lenis'
+﻿import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
-let smooth: Lenis | undefined
-const canvas = document.querySelector('canvas')!
 const motion = document.querySelector<HTMLButtonElement>('#motion')!
+const rig = document.querySelector<HTMLElement>('.rig')!
+const scene = document.querySelector<HTMLElement>('.scene')!
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-let play = !reduced.matches
+let smooth: Lenis | undefined,
+  play = false,
+  visible = true,
+  frame = 0,
+  last = 0,
+  elapsed = 0
+let target = 0,
+  x = 0,
+  velocity = 0,
+  angle = 0,
+  spin = 0
+const ease = (v: number) =>
+  0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, v)))
+function draw(dt: number) {
+  const t = elapsed
+  // The carriage lowers, grips, then hoists the prize. The load swings under acceleration.
+  const drop = ease(t / 0.82) - ease((t - 1.12) / 1.15)
+  const grip = ease((t - 0.76) / 0.4)
+  const acceleration = 32 * (target - x) - 9 * velocity
+  velocity += acceleration * dt
+  x += velocity * dt
+  spin +=
+    (-17 * angle - 2.45 * spin - acceleration * 0.45 + Math.sin(t * 2) * 0.45) *
+    dt
+  angle += spin * dt
+  const sway =
+    angle +
+    0.17 * Math.sin((t - 1.12) * 4.3) * Math.exp(-Math.max(0, t - 1.12) * 1.35)
+  rig.style.transform =
+    'translate(' +
+    x * 100 +
+    '%,' +
+    (drop * 66 + Math.sin(t * 1.6) * 1.3) +
+    '%) rotate(' +
+    sway * grip +
+    'rad)'
+  rig.style.setProperty('--open', -28 * (1 - grip) + 'deg')
+  rig.style.setProperty('--rest', 66 * (1 - grip) * (1 - drop) + '%')
+}
+function tick(now: number) {
+  frame = 0
+  if (!play || !visible || document.hidden) return
+  const dt = last ? (now - last) / 1000 : 0
+  last = now
+  elapsed += dt
+  draw(Math.min(dt, 0.045))
+  frame = requestAnimationFrame(tick)
+}
+function wake() {
+  if (!frame) {
+    last = 0
+    frame = requestAnimationFrame(tick)
+  }
+}
 function toggle(value: boolean) {
   play = value
   smooth?.destroy()
@@ -19,12 +72,24 @@ function toggle(value: boolean) {
       : undefined
   document.documentElement.classList.toggle('motion-off', !play)
   motion.setAttribute('aria-pressed', String(play))
+  if (!play) {
+    elapsed = 3
+    rig.removeAttribute('style')
+  }
+  wake()
 }
-toggle(play)
-motion.onclick = () => {
-  toggle(!play)
-}
+scene.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'mouse' && elapsed > 2.2)
+    target =
+      (e.clientX / innerWidth - 0.5) *
+      Math.min(1.35, (innerWidth / innerHeight) * 0.95)
+})
+scene.addEventListener('pointerleave', () => (target = 0))
+new IntersectionObserver(([e]) => {
+  visible = e.isIntersecting
+  wake()
+}).observe(scene)
+document.addEventListener('visibilitychange', wake)
+motion.onclick = () => toggle(!play)
 reduced.onchange = () => toggle(!reduced.matches)
-if (canvas.getContext('webgl2', { alpha: true, antialias: true })) {
-  import('./consoleScene').then(({ init }) => init(canvas, motion, () => play))
-}
+toggle(!reduced.matches)

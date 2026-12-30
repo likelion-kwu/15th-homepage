@@ -17,7 +17,7 @@ npm run dev
 
 ## 구성
 
-- [apps/web](apps/web) — Astro 정적 페이지, Three.js로 만든 게임기와 스크롤 애니메이션, 프로젝트 대화상자. WebGL 2를 지원하지 않는 환경에서는 같은 모델을 렌더링한 console.webp를 표시합니다.
+- [apps/web](apps/web) — Astro 정적 페이지, 인형뽑기 애니메이션과 프로젝트 대화상자. 제공받은 캐릭터 레퍼런스를 바탕으로 이미지 소재를 만들고 SVG 집게와 결합했습니다. 모션 감소 설정 시 정지 화면으로 표시합니다.
 - [packages/content](packages/content) — 파트, FAQ, 모집 정보와 기수별 프로젝트. 13기 프로젝트와 14기 중앙해커톤 자료는 [기존 홈페이지](https://github.com/likelion-kwu/14th-official-homepage-frontend/tree/6ec2a05)의 프로젝트 데이터와 매거진에서 가져왔습니다. 피싱가드의 중복 설명은 포스터 기준으로 수정했습니다.
 - [tests](tests) — 6개 화면 크기에서 탐색과 모션 설정, 기수 필터, 상세 보기, FAQ, 모집 링크를 검증합니다.
 

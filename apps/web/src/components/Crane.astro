@@ -1,0 +1,87 @@
+﻿<div class="machine" aria-hidden="true">
+  <img class="cabinet" src="/arcade.webp" fetchpriority="high" alt="" />
+  <div class="rig">
+    <img class="prize" src="/plush.webp" alt="" fetchpriority="high" />
+    <svg class="claw" viewBox="0 0 400 400" fill="none">
+      <defs>
+        <linearGradient id="steel">
+          {[
+            '#30324a',
+            '#c2d7ff',
+            '#ffffff',
+            '#59628d',
+            '#090b24',
+            '#424e7a',
+            '#ffeee0',
+            '#866b88',
+            '#1a1535',
+          ].map((color, n) => (
+            <stop offset={n / 8} stop-color={color} />
+          ))}
+        </linearGradient>
+        <linearGradient id="arm" x1="0" y1="0" x2=".8" y2="1">
+          {[
+            '#151c38',
+            '#99a4de',
+            '#ffffff',
+            '#434764',
+            '#171c32',
+            '#fed2ad',
+            '#eceeff',
+            '#515677',
+          ].map((color, n) => (
+            <stop offset={n / 7} stop-color={color} />
+          ))}
+        </linearGradient>
+      </defs>
+      <rect x="194" y="-900" width="12" height="828" fill="url(#steel)" />
+      <path
+        d="M234 -850 Q290 -360 230 -93"
+        stroke="#25132f"
+        stroke-width="10"
+      />
+      <path d="M234 -850 Q290 -360 230 -93" stroke="#ff805e" stroke-width="3" />
+      <g stroke="#333557" stroke-width="1.5">
+        {[1, -1].map((side) => (
+          <g transform={'translate(200 -52) scale(' + side + ' 1)'}>
+            <g class="finger">
+              <path
+                fill="url(#arm)"
+                d="M-4 -10 L88 35 Q96 38 98 50 L106 113 Q107 120 101 125 L79 141 L89 116 L80 53 L-8 10Z"
+              />
+              <path
+                d="M0 -8L89 38L96 49L104 114"
+                stroke="#ffead9"
+                stroke-width="3"
+              />
+              <path
+                d="M24 14L64 34L80 94L73 98L53 44L20 24Z"
+                fill="url(#steel)"
+              />
+              <circle cx="88" cy="46" r="11" fill="url(#steel)" />
+              <circle cx="88" cy="46" r="4" fill="#161421" />
+            </g>
+          </g>
+        ))}
+        <rect
+          x="171"
+          y="-99"
+          width="58"
+          height="54"
+          rx="9"
+          fill="url(#steel)"
+        />
+        <rect
+          x="159"
+          y="-71"
+          width="82"
+          height="27"
+          rx="7"
+          fill="url(#steel)"
+        />
+        <rect x="165" y="-41" width="70" height="12" rx="5" fill="url(#arm)" />
+        <circle cx="200" cy="-57" r="9" fill="url(#arm)" />
+      </g>
+    </svg>
+  </div>
+</div>
