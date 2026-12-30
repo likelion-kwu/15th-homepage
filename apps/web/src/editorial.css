@@ -232,6 +232,7 @@ header.light .pill {
 }
 #story,
 #experience,
+#tracks,
 .showcase {
   background: #f6f6ff;
   color: #191a36;
@@ -502,6 +503,7 @@ header.light .pill {
 @media (max-width: 600px) {
   #story,
   #experience,
+  #tracks,
   .showcase {
     padding-inline: 6vw;
   }
@@ -542,7 +544,6 @@ header.light .pill {
   }
 }
 
-#tracks,
 #faq {
   background: linear-gradient(135deg, #20224b, #090a19 65%);
 }
@@ -579,4 +580,31 @@ footer {
 }
 #faq details p {
   max-width: none;
+}
+
+#tracks details {
+  border-color: #d7d9ec;
+}
+#tracks p,
+#tracks summary b {
+  color: #535674;
+}
+#tracks summary small,
+#tracks details[open] summary,
+#tracks summary:hover,
+#tracks summary svg,
+#tracks h2 > span:not(.word) {
+  color: #494bc0;
+}
+#tracks .skills label {
+  background: #ebecfc;
+  border-color: #dbddf7;
+  color: #34366c;
+}
+#tracks .more {
+  background: #22254b;
+  color: white;
+}
+#tracks .more:hover {
+  background: #494bc0;
 }

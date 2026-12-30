@@ -86,7 +86,7 @@ const nav = ['About', 'Tracks', 'Projects', 'Team', 'FAQ']
       const header = document.querySelector('header')!
       const light = Array.from(
         document.querySelectorAll(
-          '#experience,#projects,#team,.showcase, .paper',
+          '#experience,#tracks,#projects,#team,.showcase, .paper',
         ),
       )
       const shade = () => {
@@ -126,7 +126,7 @@ const nav = ['About', 'Tracks', 'Projects', 'Team', 'FAQ']
       )
       document
         .querySelectorAll(
-          '.intro,.block,.steps article,.grid article,#tracks>details,#faq details,.community>div,.chapter,.figures,.values article,.crew,.showcase',
+          '.intro,.block,.steps article,.grid article,#tracks>details,#faq details,.community>div,.chapter,.figures,.values article,.showcase',
         )
         .forEach((block) => reveal.observe(block))
     </script>
