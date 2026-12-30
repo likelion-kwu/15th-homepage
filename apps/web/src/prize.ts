@@ -14,8 +14,8 @@ const grips = [
   [53, 21, -5, -2], // blossom
   [58, 32, 0, -5], // sprout
 ]
-const [x, y, close, tilt] = grips[index]
-prize.parentElement!.style.setProperty('--close', close + 'deg')
+const [x, y, jawAngle, tilt] = grips[index]
+prize.parentElement!.style.setProperty('--close', jawAngle + 'deg')
 prize.style.left = 50 - x + '%'
 prize.style.top = 22 - y + '%'
 prize.style.transformOrigin = x + '% ' + y + '%'
