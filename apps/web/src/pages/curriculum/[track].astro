@@ -1,0 +1,45 @@
+---
+import Layout from '../../components/Layout.astro'
+import { tracks, slugs, curriculum } from '@kwu/content'
+export function getStaticPaths() {
+  return slugs.map((track, i) => ({ params: { track }, props: { i } }))
+}
+const { i } = Astro.props
+const part = tracks[i]
+---
+
+<Layout title={part.title + ' 커리큘럼'}>
+  <section class="block syllabus">
+    <a href="/tracks">← Tracks</a>
+    <div class="switch">
+      {tracks.map((t, k) => (
+        <a
+          href={'/curriculum/' + slugs[k]}
+          aria-current={i === k ? 'page' : undefined}
+        >
+          {t.name}
+        </a>
+      ))}
+    </div>
+    <small>14기 커리큘럼</small>
+    <h2>
+      {part.title}
+      <span>.</span>
+    </h2>
+    <p>{part.text}</p>
+    <div class="chapters">
+      {curriculum[i].map((item, k) => (
+        <article class="chapter">
+          <small>0{k + 1}</small>
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <a class="more" href="/projects">
+      프로젝트 살펴보기 ↗
+    </a>
+  </section>
+</Layout>

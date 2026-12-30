@@ -79,7 +79,7 @@ import { ArrowUpRight, X } from 'lucide-astro'
       )}
     </div>
   ))}
-  <details class="mag">
+  <details class="mag" id="magazine">
     <summary>
       <small>14TH</small> 중앙해커톤 매거진 <span>＋</span>
     </summary>
@@ -100,6 +100,11 @@ import { ArrowUpRight, X } from 'lucide-astro'
   </details>
 </section>
 <script>
+  if (location.hash === '#magazine') {
+    const mag = document.querySelector<HTMLDetailsElement>('.mag')!
+    mag.open = true
+    mag.scrollIntoView()
+  }
   const filters = document.querySelectorAll<HTMLButtonElement>('.filter button')
   filters.forEach(
     (btn) =>

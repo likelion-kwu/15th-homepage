@@ -1,0 +1,121 @@
+﻿---
+import '@fontsource/anton/latin-400.css'
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
+import '../style.css'
+import { ArrowUpRight, ArrowUp, Menu, X } from 'lucide-astro'
+import { recruit, instagram, github } from '@kwu/content'
+const { title } = Astro.props
+const { cohort } = recruit
+const path = Astro.url.pathname.replace(/\/$/, '')
+const nav = ['About', 'Tracks', 'Projects', 'Team', 'FAQ']
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <title>{title && title+" · "}광운대학교 멋쟁이사자처럼 {cohort}기 | LIKELION KWU</title>
+    <meta
+      name="description"
+      content="광운대학교 IT 동아리 멋쟁이사자처럼의 파트별 활동, 프로젝트와 모집 안내를 만나보세요."
+    />
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body class:list={[{ subpage: path }]} id="top">
+    <header>
+      <a href="/" class="brand">
+        <img src="/mark.svg" width="38" height="30" alt="" />
+        LIKELION KWU
+      </a>
+      <nav id="nav">
+        {nav.map((n) => (
+          <a
+            href={'/' + n.toLowerCase()}
+            aria-current={
+              title === n ||
+              (n === 'Tracks' && path.startsWith('/curriculum/'))
+                ? 'page'
+                : undefined
+            }
+          >
+            {n}
+          </a>
+        ))}
+      </nav>
+      <a href="/recruit" class="pill">
+        {cohort}기 모집 안내 <ArrowUpRight size={19} />
+      </a>
+      <button
+        class="menu"
+        aria-label="메뉴"
+        aria-controls="nav"
+        aria-expanded="false"
+      >
+        <Menu />
+        <X />
+      </button>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <a href="https://www.likelion-kwu.com/activities/14th-hackathon">
+        14기 회고 <ArrowUpRight size={16} />
+      </a>
+      <a href="https://www.likelion-kwu.com/">
+        14기 홈페이지 <ArrowUpRight size={16} />
+      </a>
+      <a href="mailto:kwangwoon.univ@likelion.org">
+        Email <ArrowUpRight size={16} />
+      </a>
+      <strong>© LIKELION KWU</strong>
+      <a href={instagram}>
+        Instagram <ArrowUpRight size={16} />
+      </a>
+      <a href={github}>
+        GitHub <ArrowUpRight size={16} />
+      </a>
+      <a aria-label="맨 위로" href="#top">
+        <ArrowUp />
+      </a>
+    </footer>
+    <script>
+      import '../motion'
+      const menu = document.querySelector<HTMLButtonElement>('.menu')!
+      const header = document.querySelector('header')!
+      const shade = () => header.classList.toggle('scrolled', scrollY > 40)
+      shade()
+      window.addEventListener('scroll', shade, { passive: true })
+      function toggle(open: boolean) {
+        header.classList.toggle('open', open)
+        menu.setAttribute('aria-expanded', String(open))
+      }
+      menu.onclick = () => toggle(!header.classList.contains('open'))
+      document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target as Node)) toggle(false)
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && header.classList.contains('open')) {
+          toggle(false)
+          menu.focus()
+        }
+      })
+      import '../letters'
+      const reveal = new IntersectionObserver((entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible')
+            reveal.unobserve(entry.target)
+          }
+        }),
+      )
+      document
+        .querySelectorAll(
+          '.block,.steps article,.grid article,#tracks>details,#faq details,.community>div,.chapter,.figures,.values article,.crew,.showcase',
+        )
+        .forEach((block) => reveal.observe(block))
+    </script>
+  </body>
+</html>

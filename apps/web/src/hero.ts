@@ -17,6 +17,7 @@ let target = 0,
   spin = 0
 const ease = (v: number) =>
   0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, v)))
+const joints = [38, 54, 48, 70, 62].map((k) => ({ k, pos: 0, speed: 0 }))
 function draw(dt: number) {
   const t = elapsed
   // The carriage lowers, grips, then hoists the prize. The load swings under acceleration.
@@ -26,12 +27,25 @@ function draw(dt: number) {
   velocity += acceleration * dt
   x += velocity * dt
   spin +=
-    (-17 * angle - 2.45 * spin - acceleration * 0.45 + Math.sin(t * 2) * 0.45) *
+    (-17 * angle - 2.45 * spin + acceleration * 0.22 + Math.sin(t * 2) * 0.45) *
     dt
   angle += spin * dt
   const sway =
     angle +
     0.17 * Math.sin((t - 1.12) * 4.3) * Math.exp(-Math.max(0, t - 1.12) * 1.35)
+  const body = joints[0]
+  joints.forEach((joint, i) => {
+    const force =
+      (i ? 2.8 : 1.75) * acceleration -
+      (i ? body.speed * 2 : spin * 1.3) +
+      Math.sin(t * 3 + i) * 0.24
+    joint.speed += (force - joint.k * joint.pos - 4.1 * joint.speed) * dt
+    joint.pos += joint.speed * dt
+    rig.style.setProperty(
+      '--joint' + i,
+      Math.tanh(joint.pos) * (i ? 0.64 : 0.38) * grip + 'rad',
+    )
+  })
   rig.style.transform =
     'translate(' +
     x * 100 +
@@ -82,7 +96,7 @@ scene.addEventListener('pointermove', (e) => {
   if (e.pointerType === 'mouse' && elapsed > 2.2)
     target =
       (e.clientX / innerWidth - 0.5) *
-      Math.min(1.35, (innerWidth / innerHeight) * 0.95)
+      Math.min(1.12, (innerWidth / innerHeight) * 0.95)
 })
 scene.addEventListener('pointerleave', () => (target = 0))
 new IntersectionObserver(([e]) => {

@@ -1,0 +1,25 @@
+---
+import Layout from '../components/Layout.astro'
+import { faq } from '@kwu/content'
+import { Plus } from 'lucide-astro'
+---
+
+<Layout title="FAQ">
+  <section id="faq" class="block">
+    <h2>
+      FAQ<span>.</span>
+    </h2>
+    {faq.map(([question, answer]) => (
+      <details>
+        <summary>
+          {question}
+          <Plus />
+        </summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+    <a class="more" href="/recruit">
+      모집 안내 보기 ↗
+    </a>
+  </section>
+</Layout>

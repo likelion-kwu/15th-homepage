@@ -97,3 +97,5 @@ export const projects: { year: number; items: Project[] }[] = [
   },
   { year: 13, items: archive },
 ]
+
+export const slugs = ['design', 'frontend', 'backend']

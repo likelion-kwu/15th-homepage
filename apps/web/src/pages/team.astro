@@ -1,0 +1,51 @@
+---
+import Layout from '../components/Layout.astro'
+import { team, gallery, recruit } from '@kwu/content'
+const { cohort } = recruit
+---
+
+<Layout title="Team">
+  <section class="block" id="team">
+    <h2>
+      Team<span>.</span>
+    </h2>
+    <div class="community">
+      <div>
+        <h3>{cohort}기 운영진</h3>
+        {team.length ? (
+          team.map((m) => (
+            <figure>
+              <img loading="lazy" src={m.photo} alt={m.name} />
+              <figcaption>
+                {m.name} · {m.role}
+              </figcaption>
+            </figure>
+          ))
+        ) : (
+          <div class="pending">
+            <span>준비 중</span>
+          </div>
+        )}
+      </div>
+      <div>
+        <h3>활동 사진</h3>
+        {gallery.length ? (
+          gallery.map((m) => (
+            <figure>
+              <img loading="lazy" src={m.src} alt={m.caption} />
+              <figcaption>{m.caption}</figcaption>
+            </figure>
+          ))
+        ) : (
+          <div class="pending">
+            <span>준비 중</span>
+          </div>
+        )}
+      </div>
+    </div>
+    <img class="crew" src="/crew.webp" alt="" />
+    <a class="more" href="/tracks">
+      파트별 활동 알아보기 ↗
+    </a>
+  </section>
+</Layout>

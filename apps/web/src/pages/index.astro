@@ -1,349 +1,87 @@
-﻿---
-import '@fontsource/anton/latin-400.css'
-import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
-import '../style.css'
-import {
-  ArrowUpRight,
-  ArrowDown,
-  ArrowUp,
-  Plus,
-  Menu,
-  X,
-  Pause,
-  Play,
-} from 'lucide-astro'
-import {
-  team,
-  gallery,
-  curriculum,
-  instagram,
-  github,
-  recruit,
-  tracks,
-  faq,
-} from '@kwu/content'
+---
+import Layout from '../components/Layout.astro'
 import Crane from '../components/Crane.astro'
-import Projects from '../components/Projects.astro'
-const nav = ['About', 'Tracks', 'Projects', 'Team', 'FAQ']
-const { cohort, form, notice } = recruit
+import About from '../components/About.astro'
+import Tracks from '../components/Tracks.astro'
+import { ArrowDown, Pause, Play } from 'lucide-astro'
+import { projects } from '@kwu/content'
 ---
 
-<!doctype html>
-<html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <title>광운대학교 멋쟁이사자처럼 {cohort}기 | LIKELION KWU</title>
-    <meta
-      name="description"
-      content="광운대학교 IT 동아리 멋쟁이사자처럼의 파트별 활동, 프로젝트와 모집 안내를 만나보세요."
-    />
-    <link rel="icon" href="/mark.svg" />
-  </head>
-  <body>
-    <header>
-      <a href="#home" class="brand">
-        <img src="/mark.svg" width="38" height="30" alt="" />
-        LIKELION KWU
-      </a>
-      <nav id="nav">
-        {nav.map((n) => (
-          <a href={'#' + n.toLowerCase()}>{n}</a>
-        ))}
-      </nav>
-      <a href="#recruit" class="pill">
-        {cohort}기 모집 안내 <ArrowUpRight size={19} />
-      </a>
-      <button
-        class="menu"
-        aria-label="메뉴"
-        aria-controls="nav"
-        aria-expanded="false"
-      >
-        <Menu />
-        <X />
-      </button>
-    </header>
-    <main>
-      <section id="home">
-        <div class="scene">
-          <Crane />
-          <div class="hero">
-            <div class="caption">
-              <p>광운대학교 멋쟁이사자처럼</p>
-              <strong>KWANGWOON UNIVERSITY</strong>
-            </div>
-            <h1 aria-label="LIKELION KWU 15th">
-              <svg
-                preserveAspectRatio="none"
-                viewBox="0 0 1020 116"
-                aria-hidden="true"
-                fill="white"
-              >
-                <path d="M0 0H32V90H133V116H0ZM143 0H175V116H143ZM189 0H221V45H244L300 0H344L273 56L346 116H299L244 70H221V116H189ZM352 0H489V25H384V46H483V69H384V91H489V116H352ZM501 0H533V90H634V116H501ZM644 0H676V116H644Z" />
-                <path
-                  fill-rule="evenodd"
-                  d="M727 0H808Q849 0 849 41V75Q849 116 808 116H727Q687 116 687 75V41Q687 0 727 0ZM740 26Q719 26 719 47V69Q719 90 740 90H796Q817 90 817 69V47Q817 26 796 26Z"
-                />
-                <path d="M861 116V0H897L989 78V0H1020V116H985L892 38V116Z" />
-              </svg>
-            </h1>
-            <div class="edition">
-              <i></i> 15TH GENERATION
-            </div>
-          </div>
+<Layout title="">
+  <section id="home">
+    <div class="scene">
+      <Crane />
+      <div class="hero">
+        <div class="caption">
+          <p>광운대학교 멋쟁이사자처럼</p>
+          <strong>KWANGWOON UNIVERSITY</strong>
+        </div>
+        <h1 aria-label="LIKELION KWU 15th">
+          <svg
+            preserveAspectRatio="none"
+            viewBox="0 0 1020 116"
+            aria-hidden="true"
+            fill="white"
+          >
+            <path d="M0 0H32V90H133V116H0ZM143 0H175V116H143ZM189 0H221V45H244L300 0H344L273 56L346 116H299L244 70H221V116H189ZM352 0H489V25H384V46H483V69H384V91H489V116H352ZM501 0H533V90H634V116H501ZM644 0H676V116H644Z" />
+            <path
+              fill-rule="evenodd"
+              d="M727 0H808Q849 0 849 41V75Q849 116 808 116H727Q687 116 687 75V41Q687 0 727 0ZM740 26Q719 26 719 47V69Q719 90 740 90H796Q817 90 817 69V47Q817 26 796 26Z"
+            />
+            <path d="M861 116V0H897L989 78V0H1020V116H985L892 38V116Z" />
+          </svg>
+        </h1>
+        <div class="edition">
+          <i></i> 15TH GENERATION
+        </div>
+      </div>
 
-          <a class="start" href="#about" aria-label="동아리 소개 보기"></a>
-          <div class="base">
-            <a href="#about">
-              <span>
-                <ArrowDown size={18} />
-              </span>
-              SCROLL DOWN
-            </a>
-            <button
-              id="motion"
-              aria-label="애니메이션 재생"
-              aria-pressed="true"
-            >
-              <span>
-                <Pause size={14} fill="currentColor" />
-                <Play size={14} fill="currentColor" />
-              </span>
-              MOTION
-            </button>
-          </div>
-        </div>
-      </section>
-      <section id="about" class="block">
-        <div class="kicker">
-          <i></i> ABOUT US
-        </div>
-        <h2>
-          상상은 각자,
-          <br />
-          만드는 건 함께<span>.</span>
-        </h2>
-        <p>
-          광운대학교 멋쟁이사자처럼은 기획자, 디자이너, 개발자가 함께 웹
-          서비스를 만드는 IT 동아리입니다. 파트별로 배운 기술을 모아 캠퍼스와
-          일상에서 발견한 문제를 풀어갑니다.
-        </p>
-        <img
-          class="crew"
-          src="/crew.webp"
-          width="1942"
-          height="809"
-          alt=""
-          loading="lazy"
-        />
-        <div class="steps">
-          {[
-            [
-              '01',
-              '파트별 세션',
-              '각 파트의 기본기를 배우고 작은 과제로 직접 연습해요.',
-            ],
-            [
-              '02',
-              '아이디어톤',
-              '누구의 어떤 불편을 해결할지 정하고, 팀의 아이디어를 발표해요.',
-            ],
-            [
-              '03',
-              '중앙 해커톤',
-              '서로 다른 파트가 한 팀이 되어 기획부터 개발, 시연까지 함께해요.',
-            ],
-            [
-              '04',
-              '권역별 연합해커톤',
-              '서울 권역의 다른 대학 멤버들과 팀을 꾸려 서비스를 만들어요.',
-            ],
-          ].map(([num, title, detail]) => (
-            <article>
-              <small>{num} / 04</small>
-
-              <h3>{title}</h3>
-              <p>{detail}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section id="tracks" class="block">
-        <h2>
-          Tracks<span>.</span>
-        </h2>
-        <p>지난 기수의 세션을 바탕으로 각 파트가 하는 일을 소개합니다.</p>
-        {tracks.map(({ title, name, skills, text }, i) => (
-          <details name="tracks" open={i === 0}>
-            <summary>
-              <small>0{i + 1}</small>
-              {title}
-              <b>{name}</b>
-              <Plus />
-            </summary>
-            <div class="info">
-              <p>{text}</p>
-              {skills.map((s) => (
-                <label>{s}</label>
-              ))}
-              <details class="lessons">
-                <summary>
-                  14기 커리큘럼 보기 <Plus size={18} />
-                </summary>
-                <ol>
-                  {curriculum[i].map((item) => (
-                    <li>
-                      <strong>{item.title}</strong>
-                      <p>{item.description}</p>
-                    </li>
-                  ))}
-                </ol>
-              </details>
-            </div>
-          </details>
-        ))}
-      </section>
-      <Projects />
-      <section class="block" id="team">
-        <h2>
-          Team<span>.</span>
-        </h2>
-        <div class="community">
-          <div>
-            <h3>{cohort}기 운영진</h3>
-            {team.length ? (
-              team.map((m) => (
-                <figure>
-                  <img loading="lazy" src={m.photo} alt={m.name} />
-                  <figcaption>
-                    {m.name} · {m.role}
-                  </figcaption>
-                </figure>
-              ))
-            ) : (
-              <div class="pending">
-                <span>준비 중</span>
-              </div>
-            )}
-          </div>
-          <div>
-            <h3>활동 사진</h3>
-            {gallery.length ? (
-              gallery.map((m) => (
-                <figure>
-                  <img loading="lazy" src={m.src} alt={m.caption} />
-                  <figcaption>{m.caption}</figcaption>
-                </figure>
-              ))
-            ) : (
-              <div class="pending">
-                <span>준비 중</span>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-      <section id="faq" class="block">
-        <h2>
-          FAQ<span>.</span>
-        </h2>
-        {faq.map(([question, answer]) => (
-          <details>
-            <summary>
-              {question}
-              <Plus />
-            </summary>
-            <p>{answer}</p>
-          </details>
-        ))}
-      </section>
-      <section id="recruit" class="block">
-        <div class="kicker">
-          <i></i>
-          {cohort}기 모집 {form ? '진행 중' : '준비 중'}
-        </div>
-        <h2>
-          Join Us<span>.</span>
-        </h2>
-        <dl>
-          <div>
-            <dt>모집 일정</dt>
-            <dd>{recruit.schedule || '준비 중'}</dd>
-          </div>
-          <div>
-            <dt>지원 자격</dt>
-            <dd>{recruit.eligibility || '준비 중'}</dd>
-          </div>
-          <div>
-            <dt>지원서</dt>
-            <dd>{form ? <a href={form}>지원하기 ↗</a> : '준비 중'}</dd>
-          </div>
-        </dl>
-        <p>{notice}</p>
-        <a class="pill" href={instagram} target="_blank" rel="noopener">
-          공식 인스타그램 바로가기
-          <ArrowUpRight />
+      <a class="start" href="#about" aria-label="동아리 소개 보기"></a>
+      <div class="base">
+        <a href="#about">
+          <span>
+            <ArrowDown size={18} />
+          </span>
+          SCROLL DOWN
         </a>
-      </section>
-    </main>
-    <footer>
-      <a href="https://www.likelion-kwu.com/activities/14th-hackathon">
-        14기 회고 <ArrowUpRight size={16} />
-      </a>
-      <a href="https://www.likelion-kwu.com/">
-        14기 홈페이지 <ArrowUpRight size={16} />
-      </a>
-      <a href="mailto:kwangwoon.univ@likelion.org">
-        Email <ArrowUpRight size={16} />
-      </a>
-      <strong>© LIKELION KWU</strong>
-      <a href={instagram}>
-        Instagram <ArrowUpRight size={16} />
-      </a>
-      <a href={github}>
-        GitHub <ArrowUpRight size={16} />
-      </a>
-      <a aria-label="맨 위로" href="#home">
-        <ArrowUp />
-      </a>
-    </footer>
-    <script>
-      import '../hero'
-      const menu = document.querySelector<HTMLButtonElement>('.menu')!
-      const header = document.querySelector('header')!
-      const shade = () => header.classList.toggle('scrolled', scrollY > 40)
-      shade()
-      window.addEventListener('scroll', shade, { passive: true })
-      function toggle(open: boolean) {
-        header.classList.toggle('open', open)
-        menu.setAttribute('aria-expanded', String(open))
-      }
-      menu.onclick = () => toggle(!header.classList.contains('open'))
-      document.addEventListener('click', (e) => {
-        if (!menu.contains(e.target as Node)) toggle(false)
-      })
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && header.classList.contains('open')) {
-          toggle(false)
-          menu.focus()
-        }
-      })
-      import '../letters'
-      const reveal = new IntersectionObserver((entries) =>
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible')
-            reveal.unobserve(entry.target)
-          }
-        }),
-      )
-      document
-        .querySelectorAll(
-          '.block,.steps article,.grid article,#tracks>details,#faq details,.community>div',
-        )
-        .forEach((block) => reveal.observe(block))
-    </script>
-  </body>
-</html>
+        <button id="motion" aria-label="애니메이션 재생" aria-pressed="true">
+          <span>
+            <Pause size={14} fill="currentColor" />
+            <Play size={14} fill="currentColor" />
+          </span>
+          MOTION
+        </button>
+      </div>
+    </div>
+  </section>
+  <About />
+  <Tracks />
+  <section class="block showcase">
+    <h2>
+      Projects<span>.</span>
+    </h2>
+    <div class="previews">
+      {projects[0].items.slice(0, 3).map((p) => (
+        <a href="/projects">
+          <img src={p.image} alt="" loading="lazy" />
+          <h3>{p.title} ↗</h3>
+          <p>{p.description}</p>
+        </a>
+      ))}
+    </div>
+    <a class="more" href="/projects">
+      프로젝트 전체 보기 ↗
+    </a>
+  </section>
+  <section class="block closing">
+    <h2>
+      Join Us<span>.</span>
+    </h2>
+    <a class="more" href="/recruit">
+      15기 모집 안내 ↗
+    </a>
+  </section>
+</Layout>
+<script>
+  import '../hero'
+</script>

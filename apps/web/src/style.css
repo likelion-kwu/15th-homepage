@@ -667,15 +667,7 @@ h2 .word span {
   display: inline-block;
   color: inherit;
 }
-h2 .word span {
-  transition:
-    color 0.25s,
-    translate 0.25s;
-}
-h2 .word span:hover {
-  color: #ff681c;
-  translate: 0 -0.09em;
-}
+
 #tracks,
 #faq {
   background: #07060d;
@@ -684,15 +676,6 @@ h2 .word span:hover {
 #faq details[open] summary {
   color: #bca6ff;
 }
-#tracks .lessons summary {
-  font-size: 18px;
-  padding: 20px 0;
-  color: #c5aaff;
-}
-.lessons {
-  margin-top: 25px;
-}
-.lessons ol,
 .features ul {
   padding-left: 21px;
 }
@@ -1128,4 +1111,327 @@ footer {
 }
 .claw {
   filter: drop-shadow(1px 3px 4px #01011880);
+}
+.torso,
+.part {
+  position: absolute;
+}
+.torso {
+  inset: 0;
+  transform-origin: 50% 44%;
+  transform: rotate(var(--joint0, 0rad));
+}
+.part {
+  background-image: url(/puppet.webp);
+  background-repeat: no-repeat;
+  transform-origin: 50% 12%;
+}
+.face {
+  width: 62%;
+  height: 57%;
+  left: 19%;
+  top: -2%;
+  background-size: 187% 194%;
+  background-position: 0 0;
+  filter: drop-shadow(0 7px 5px #4f160b70);
+}
+.belly {
+  width: 40%;
+  height: 42%;
+  left: 30%;
+  top: 39%;
+  background-size: 235% 219%;
+  background-position: 94% 9%;
+}
+.arm {
+  width: 13%;
+  height: 34%;
+  top: 45%;
+  background-size: 590% 250%;
+  filter: brightness(0.93);
+}
+.arm.left {
+  left: 26%;
+  background-position: 6.3% 91%;
+  transform: rotate(calc(9deg + var(--joint1, 0rad)));
+}
+.arm.right {
+  right: 26%;
+  background-position: 33.5% 91%;
+  transform: rotate(calc(-9deg + var(--joint2, 0rad)));
+}
+.leg {
+  width: 15%;
+  height: 29%;
+  top: 70%;
+  background-size: 525% 285%;
+  filter: brightness(0.9);
+}
+.leg.left {
+  left: 33%;
+  background-position: 63.4% 93%;
+  transform: rotate(calc(5deg + var(--joint3, 0rad)));
+}
+.leg.right {
+  right: 33%;
+  background-position: 94% 93%;
+  transform: rotate(calc(-5deg + var(--joint4, 0rad)));
+}
+.subpage header {
+  background: #080815f5;
+}
+.subpage main > .block {
+  min-height: 90svh;
+  padding-top: clamp(126px, 11vw, 185px);
+}
+nav [aria-current] {
+  color: #ff8046;
+}
+.more,
+.switch a {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 21px;
+  border-radius: 40px;
+  font-weight: 700;
+  background: #151526;
+  color: white;
+  letter-spacing: -0.02em;
+}
+.more {
+  margin-top: 38px;
+}
+.skills,
+.switch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#tracks .info {
+  max-width: none;
+}
+.info p {
+  max-width: 680px;
+}
+.skills label {
+  margin: 0;
+}
+.skills .more,
+.closing .more,
+.switch [aria-current] {
+  margin: 0;
+  background: white;
+  color: #121222;
+}
+.skills .more {
+  margin-left: auto;
+}
+.more:hover {
+  background: #ff6c27;
+  color: black;
+}
+.figures,
+.values,
+.previews {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin: 4vw auto 0;
+}
+.figures {
+  padding: 45px 0;
+  border-block: 1px solid #ddd;
+  color: #ff621d;
+  font-weight: 700;
+}
+.figures strong {
+  display: inline-block;
+  font-size: clamp(38px, 5.3vw, 86px);
+  letter-spacing: -0.065em;
+  color: #131323;
+  margin-right: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.figures p,
+.values p,
+.showcase p {
+  color: #5c6070;
+}
+#about .source {
+  margin: 18px auto;
+  font-size: 14px;
+  color: #696977;
+}
+.values,
+.previews {
+  grid-template-columns: repeat(3, 1fr);
+  text-align: left;
+}
+.values h3,
+.activities {
+  grid-column: 1/-1;
+  font-size: clamp(46px, 6vw, 90px);
+  margin: 60px 0 25px;
+}
+.values article {
+  background: #f2f3fa;
+  padding: clamp(20px, 2.3vw, 40px);
+  border-radius: 24px;
+}
+.values h4 {
+  font-size: clamp(22px, 2.6vw, 44px);
+  margin: 28px 0 14px;
+  letter-spacing: -0.05em;
+}
+.showcase {
+  background: #f5f6fa;
+  color: #101019;
+}
+.previews img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.closing {
+  text-align: center;
+  background:
+    linear-gradient(#080815cc, #080815af),
+    url(/arcade.webp) center/cover;
+}
+#recruit .more {
+  margin: 20px auto;
+}
+#faq .more {
+  background: white;
+  color: #171723;
+}
+.syllabus {
+  background:
+    radial-gradient(ellipse 90% 540px at 90% 0, #34356c, transparent), #0b0b16;
+}
+.syllabus h2 {
+  font-size: clamp(38px, 7vw, 125px);
+  margin: 20px 0;
+}
+.syllabus > p {
+  max-width: 640px;
+}
+.switch {
+  margin: 34px 0 70px;
+}
+.switch a {
+  border: 1px solid #ffffff30;
+}
+.chapters {
+  margin-top: 65px;
+}
+.chapter {
+  display: grid;
+  grid-template-columns: 16% 1fr;
+  border-top: 1px solid #ffffff33;
+  padding: 42px 0;
+}
+.chapter h3 {
+  margin: 0 0 18px;
+}
+.chapter p {
+  max-width: 780px;
+}
+.chapter small {
+  font-size: clamp(20px, 3vw, 52px);
+  letter-spacing: -0.04em;
+}
+@media (max-width: 760px) {
+  .figures {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 44px;
+  }
+  .values,
+  .previews {
+    grid-template-columns: 1fr;
+  }
+  .switch {
+    gap: 5px;
+  }
+  .switch a {
+    padding: 10px;
+    font-size: 13px;
+  }
+  .skills {
+    gap: 5px;
+  }
+  .skills label {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .skills .more {
+    font-size: 12px;
+    padding: 10px;
+    gap: 3px;
+  }
+  .chapter h3 {
+    font-size: 21px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .subpage main {
+    animation: arrival 0.55s both;
+  }
+  @keyframes arrival {
+    from {
+      opacity: 0.1;
+      translate: 0 22px;
+    }
+  }
+  .crew.visible,
+  .showcase.visible img {
+    animation: unmask 1.1s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+  @keyframes unmask {
+    from {
+      clip-path: inset(40% 25% round 60px);
+      scale: 0.96;
+    }
+    to {
+      clip-path: inset(0 round 0);
+    }
+  }
+  .chapter.visible,
+  .values article.visible {
+    animation: enter 0.7s both;
+  }
+  .values article:nth-child(3),
+  .showcase.visible a:nth-child(2) img {
+    animation-delay: 0.13s;
+  }
+  .values article:nth-child(4),
+  .showcase.visible a:nth-child(3) img {
+    animation-delay: 0.26s;
+  }
+  @supports (animation-timeline: scroll()) {
+    .subpage header:after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: left;
+      animation: reading linear both;
+      animation-duration: auto;
+      animation-timeline: scroll(root);
+    }
+    @keyframes reading {
+      from {
+        scale: 0 1;
+      }
+      to {
+        scale: 1 1;
+      }
+    }
+  }
 }

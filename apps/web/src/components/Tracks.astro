@@ -1,0 +1,32 @@
+---
+import { tracks, slugs } from '@kwu/content'
+import { Plus, ArrowUpRight } from 'lucide-astro'
+---
+
+<section id="tracks" class="block">
+  <h2>
+    Tracks<span>.</span>
+  </h2>
+  <p>지난 기수의 세션을 바탕으로 각 파트가 하는 일을 소개합니다.</p>
+  {tracks.map(({ title, name, skills, text }, i) => (
+    <details name="tracks" open={i === 0}>
+      <summary>
+        <small>0{i + 1}</small>
+        {title}
+        <b>{name}</b>
+        <Plus />
+      </summary>
+      <div class="info">
+        <p>{text}</p>
+        <div class="skills">
+          {skills.map((s) => (
+            <label>{s}</label>
+          ))}
+          <a class="more" href={'/curriculum/' + slugs[i]}>
+            14기 커리큘럼 보기 <ArrowUpRight size={19} />
+          </a>
+        </div>
+      </div>
+    </details>
+  ))}
+</section>
