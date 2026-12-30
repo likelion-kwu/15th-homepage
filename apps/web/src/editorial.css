@@ -1,4 +1,4 @@
-﻿body {
+body {
   font-family: 'SUIT Variable', sans-serif;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -52,14 +52,14 @@ nav {
   text-transform: uppercase;
 }
 header .pill {
-  background: #131315;
-  color: white;
+  background: var(--button);
+  color: var(--on-button);
   font-size: 14px;
   padding: 17px 24px;
 }
 header.light:not(.open) {
   background: #ffffffed;
-  color: #111;
+  color: var(--text);
   backdrop-filter: blur(16px);
 }
 header.light .brand img {
@@ -67,9 +67,6 @@ header.light .brand img {
 }
 header.light.open .brand img {
   filter: brightness(0) invert(1);
-}
-header.light .pill {
-  color: white;
 }
 .hero {
   bottom: 10%;
@@ -85,7 +82,12 @@ header.light .pill {
   line-height: 1.32;
   font-weight: 540;
 }
-.hero h1 { position: relative; isolation: isolate; text-align: center; margin-top: 0; }
+.hero h1 {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  margin-top: 0;
+}
 .scene .hero h1:before {
   content: '';
   position: absolute;
@@ -102,7 +104,8 @@ header.light .pill {
   font:
     760 min(10.6vw, 13svh)/1.08 'SUIT Variable',
     sans-serif;
-  white-space: nowrap; letter-spacing: 0.055em;
+  white-space: nowrap;
+  letter-spacing: 0.055em;
   color: #ffdda0;
   text-shadow:
     0 0 8px #ff942d,
@@ -145,17 +148,18 @@ header.light .pill {
   background:
     linear-gradient(
       transparent 35%,
-      #03041555 54%,
-      #090b2d91 70%,
-      #305ef6b0 93%,
-      #9a85f7bb
+      #0c0b0b55 54%,
+      #0c0b0bb0 70%,
+      #0c0b0bf0 93%,
+      var(--night)
     ),
-    radial-gradient(ellipse at 90% 115%, #ff8555, transparent 44%);
+    radial-gradient(ellipse at 50% 115%, #ff641e, transparent 55%);
 }
 .intro {
   padding: 0 7vw 10vw;
   background:
-    radial-gradient(ellipse at 50% 0%, #22234a 0%, transparent 45%), #090a19;
+    radial-gradient(ellipse at 50% 0%, #4a1d0a 0%, transparent 45%),
+    var(--night);
   text-align: center;
   color: white;
   overflow: hidden;
@@ -168,7 +172,7 @@ header.light .pill {
   min-height: 85svh;
 }
 .statement p {
-  background: linear-gradient(105deg, white 30%, #b5bafa);
+  background: linear-gradient(105deg, white 30%, #ffab7d);
   background-clip: text;
   color: transparent;
   font-weight: 570;
@@ -199,10 +203,10 @@ header.light .pill {
   font-weight: 500;
 }
 .figures > div:nth-child(odd) {
-  border-right: 1px solid #343755;
+  border-right: 1px solid var(--line);
 }
 .figures > div:nth-child(-n + 2) {
-  border-bottom: 1px solid #343755;
+  border-bottom: 1px solid var(--line);
 }
 .figures:after {
   content: '+';
@@ -222,7 +226,7 @@ header.light .pill {
 .figures p,
 .source {
   font-size: clamp(13px, 1.14vw, 18px);
-  color: #bcbfdf;
+  color: var(--muted);
   margin-top: 8px;
   font-weight: 410;
 }
@@ -233,14 +237,12 @@ header.light .pill {
 #story,
 #experience,
 #tracks,
+#projects,
+#team,
 .showcase {
-  background: #f6f6ff;
-  color: #191a36;
+  background: var(--paper);
+  color: var(--text);
   border: none;
-  padding-inline: max(8.3vw, calc((100vw - 1280px) / 2));
-}
-#story .crew {
-  max-width: 920px;
 }
 #experience {
   padding-top: 5vw;
@@ -257,7 +259,7 @@ header.light .pill {
   width: 9px;
   height: 9px;
   margin-right: 8px;
-  background: #5355d8;
+  background: var(--accent);
 }
 #experience h2,
 .showcase h2 {
@@ -266,7 +268,7 @@ header.light .pill {
 .rolling {
   overflow: hidden;
   margin-top: 16px;
-  color: #5355d8;
+  color: var(--accent-text);
   font-size: 15px;
   font-weight: 600;
 }
@@ -285,9 +287,9 @@ header.light .pill {
   position: relative;
   overflow: hidden;
   aspect-ratio: 2.12;
-  border-radius: 20px;
-  background: #e9eafd;
-  color: #686870;
+  border-radius: var(--radius);
+  background: var(--tint);
+  color: var(--muted);
 }
 .photos img {
   position: absolute;
@@ -305,7 +307,7 @@ header.light .pill {
 }
 .choices button {
   text-align: left;
-  color: #656786;
+  color: var(--muted);
   transition: color 0.35s;
 }
 .choices strong {
@@ -318,7 +320,7 @@ header.light .pill {
 .choices span {
   font-size: 13px;
   margin-right: 12px;
-  color: #5355d8;
+  color: var(--accent-text);
 }
 .choices p {
   font-size: clamp(14px, 1.05vw, 17px);
@@ -327,19 +329,18 @@ header.light .pill {
   color: inherit;
 }
 .choices [aria-pressed='true'] {
-  color: #171932;
+  color: var(--text);
 }
 .choices [aria-pressed='true'] strong:after {
   content: ' ↗';
   font-size: 0.65em;
-  color: #5355d8;
+  color: var(--accent);
 }
 .showcase {
   text-align: center;
   overflow: hidden;
 }
 .showcase > p {
-  color: #555;
   margin: 16px auto 48px;
 }
 .rail {
@@ -387,7 +388,7 @@ header.light .pill {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: clamp(12px, 2vw, 28px);
+  border-radius: var(--radius);
   display: block;
 }
 .slide h3,
@@ -400,7 +401,6 @@ header.light .pill {
   margin: 20px 0 3px;
 }
 .slide p {
-  color: #54545d;
   font-size: 16px;
 }
 .slide[data-slot='0'] :is(h3, p) {
@@ -412,7 +412,7 @@ header.light .pill {
   gap: 12px;
 }
 .controls button {
-  border: 1px solid #c9cbe6;
+  border: 1px solid var(--line);
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -501,12 +501,6 @@ header.light .pill {
   }
 }
 @media (max-width: 600px) {
-  #story,
-  #experience,
-  #tracks,
-  .showcase {
-    padding-inline: 6vw;
-  }
   .source {
     margin-top: 35px;
     font-size: 12px;
@@ -545,28 +539,19 @@ header.light .pill {
 }
 
 #faq {
-  background: linear-gradient(135deg, #20224b, #090a19 65%);
+  background: var(--night-glow);
 }
-#projects,
-#team {
-  background: #f6f6ff;
-  color: #191a36;
-}
-.more,
 .switch a:not([aria-current]) {
-  background: #22254b;
+  background: transparent;
+  color: var(--text);
 }
 #recruit {
   background:
-    linear-gradient(#090a19ed, #282963b8),
+    linear-gradient(#0c0b0bf5, #0c0b0bcc 55%, #7a2c0ab8),
     url(/arcade.webp) center/cover;
 }
-#recruit .more {
-  background: #f6f6ff;
-  color: #181938;
-}
 footer {
-  background: #090a19;
+  background: var(--night);
 }
 
 #story .about-copy {
@@ -581,30 +566,17 @@ footer {
 #faq details p {
   max-width: none;
 }
-
-#tracks details {
-  border-color: #d7d9ec;
-}
-#tracks p,
-#tracks summary b {
-  color: #535674;
-}
-#tracks summary small,
-#tracks details[open] summary,
-#tracks summary:hover,
-#tracks summary svg,
-#tracks h2 > span:not(.word) {
-  color: #494bc0;
-}
 #tracks .skills label {
-  background: #ebecfc;
-  border-color: #dbddf7;
-  color: #34366c;
+  background: var(--tint);
+  border-color: var(--line);
+  color: var(--text);
 }
-#tracks .more {
-  background: #22254b;
-  color: white;
+/* 바로 위의 주요 버튼과 겹치지 않도록 보조 버튼은 흰색 */
+#recruit .more {
+  background: white;
+  color: var(--ink);
 }
-#tracks .more:hover {
-  background: #494bc0;
+#recruit .more:hover {
+  background: var(--accent);
+  color: var(--on-accent);
 }

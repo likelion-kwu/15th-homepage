@@ -1,4 +1,5 @@
 ---
+import { ArrowUpRight } from 'lucide-astro'
 import Paragraph from '../../components/Paragraph.astro'
 import Layout from '../../components/Layout.astro'
 import { tracks, slugs, curriculum } from '@kwu/content'
@@ -40,7 +41,7 @@ const part = tracks[i]
       ))}
     </div>
     <a class="more" href="/projects">
-      프로젝트 살펴보기 ↗
+      프로젝트 살펴보기 <ArrowUpRight size={19} />
     </a>
   </section>
 </Layout>

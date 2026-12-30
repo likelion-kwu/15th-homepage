@@ -1,4 +1,5 @@
 ﻿---
+import { ArrowUpRight } from 'lucide-astro'
 const events = [
   [
     '중앙 해커톤',
@@ -21,7 +22,7 @@ const events = [
 ---
 
 <section class="block" id="experience">
-  <h2>광운대 멋사의 한 해</h2>
+  <h2>광운대 멋사의 한 해<span>.</span></h2>
   <div class="event-layout">
     <div class="photos">
       {events.map(([label, , src], i) => (
@@ -53,7 +54,7 @@ const events = [
     </div>
   </div>
   <a class="more" href="/projects#magazine">
-    14기 중앙해커톤 기록 읽기 ↗
+    14기 중앙해커톤 기록 읽기 <ArrowUpRight size={19} />
   </a>
 </section>
 <script>

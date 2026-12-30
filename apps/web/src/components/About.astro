@@ -1,4 +1,5 @@
 ---
+import { ArrowUpRight } from 'lucide-astro'
 import Experience from './Experience.astro'
 const { full = false } = Astro.props
 ---
@@ -32,9 +33,7 @@ const { full = false } = Astro.props
   </p>
 </section>
 <section class="block paper" id="story">
-  <div class="kicker">
-    <i></i> ABOUT US
-  </div>
+  <div class="eyebrow">About us</div>
   <h2>
     상상은 각자,
     <br />
@@ -86,7 +85,7 @@ const { full = false } = Astro.props
         ))}
       </div>
       <a class="more" href="/projects#magazine">
-        14기 중앙해커톤 기록 읽기 ↗
+        14기 중앙해커톤 기록 읽기 <ArrowUpRight size={19} />
       </a>
     </>
   )}

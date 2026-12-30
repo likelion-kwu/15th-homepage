@@ -1,6 +1,6 @@
 ﻿---
 import { projects } from '@kwu/content'
-import { ArrowLeft, ArrowRight, Play, Pause } from 'lucide-astro'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Pause } from 'lucide-astro'
 const slides = projects.flatMap(({ year, items }) =>
   items.map((item, index) => ({ ...item, index, year })),
 )
@@ -8,7 +8,7 @@ const slides = projects.flatMap(({ year, items }) =>
 
 <section class="showcase block" aria-label="프로젝트 슬라이드">
   <div class="eyebrow">Made by LIKELION</div>
-  <h2>Projects</h2>
+  <h2>Projects<span>.</span></h2>
   <p>광운대 멋쟁이사자처럼이 함께 만든 서비스를 만나보세요.</p>
   <div class="rail">
     {slides.map((item, i) => (
@@ -37,7 +37,7 @@ const slides = projects.flatMap(({ year, items }) =>
     </button>
   </div>
   <a class="more" href="/projects">
-    프로젝트 전체 보기 ↗
+    프로젝트 전체 보기 <ArrowUpRight size={19} />
   </a>
 </section>
 <script>

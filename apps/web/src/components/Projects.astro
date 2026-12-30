@@ -1,7 +1,7 @@
 ---
 import Paragraph from './Paragraph.astro'
 import { projects, magazine } from '@kwu/content'
-import { ArrowUpRight, X } from 'lucide-astro'
+import { ArrowUpRight, Plus, X } from 'lucide-astro'
 ---
 
 <section id="projects" class="block">
@@ -82,7 +82,7 @@ import { ArrowUpRight, X } from 'lucide-astro'
   ))}
   <details class="mag" id="magazine">
     <summary>
-      <small>14TH</small> 중앙해커톤 매거진 <span>＋</span>
+      <small>14TH</small> 중앙해커톤 매거진 <Plus />
     </summary>
     <article>
       <h3>{magazine.title}</h3>
