@@ -100,9 +100,9 @@ header.light .pill {
 .hero h1 span {
   display: block;
   font:
-    760 min(16vw, 13svh)/1.08 'SUIT Variable',
+    760 min(10.6vw, 13svh)/1.08 'SUIT Variable',
     sans-serif;
-  letter-spacing: 0.07em;
+  white-space: nowrap; letter-spacing: 0.055em;
   color: #ffdda0;
   text-shadow:
     0 0 8px #ff942d,
