@@ -3,14 +3,23 @@ import archive from './archive.json'
 export const instagram = 'https://www.instagram.com/likelion_kwangwoon/'
 export const github = 'https://github.com/likelion-kwu'
 
-export const recruit: { cohort: number; notice: string; form: string | null } =
-  {
-    cohort: 15,
-    notice:
-      '지원 일정과 선발 절차는 확정되는 대로 이곳과 공식 인스타그램에 공개합니다.',
-    form: null,
-  }
+export const recruit: {
+  schedule: string | null
+  eligibility: string | null
+  cohort: number
+  notice: string
+  form: string | null
+} = {
+  cohort: 15,
+  notice:
+    '지원 일정과 선발 절차는 확정되는 대로 이곳과 공식 인스타그램에 공개합니다.',
+  schedule: null,
+  eligibility: null,
+  form: null,
+}
 
+export const team: { name: string; role: string; photo: string }[] = []
+export const gallery: { src: string; caption: string }[] = []
 export const tracks = [
   {
     title: 'Planning & Design',

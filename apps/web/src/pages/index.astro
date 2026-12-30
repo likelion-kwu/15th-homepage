@@ -12,9 +12,17 @@ import {
   Pause,
   Play,
 } from 'lucide-astro'
-import { instagram, github, recruit, tracks, faq } from '@kwu/content'
+import {
+  team,
+  gallery,
+  instagram,
+  github,
+  recruit,
+  tracks,
+  faq,
+} from '@kwu/content'
 import Projects from '../components/Projects.astro'
-const nav = ['About', 'Tracks', 'Projects', 'FAQ']
+const nav = ['About', 'Tracks', 'Projects', 'Team', 'FAQ']
 const { cohort, form, notice } = recruit
 ---
 
@@ -57,46 +65,59 @@ const { cohort, form, notice } = recruit
     </header>
     <main>
       <section id="home">
-        <div class="stage" aria-hidden="true">
-          <img
-            src="/lion.webp"
-            alt=""
-            fetchpriority="high"
-            width="1280"
-            height="1280"
-          />
-          <canvas></canvas>
-        </div>
-        <div class="hero">
-          <div class="kicker">
-            <i></i> KWANGWOON UNIVERSITY
+        <div class="scene">
+          <div class="hero">
+            <div class="caption">
+              <p>광운대학교 멋쟁이사자처럼</p>
+              <strong>KWANGWOON UNIVERSITY</strong>
+            </div>
+            <h1 aria-label="LIKELION KWU 15th">
+              <svg
+                preserveAspectRatio="none"
+                viewBox="0 0 1000 146"
+                aria-hidden="true"
+              >
+                <text
+                  x="-4"
+                  y="140"
+                  textLength="1008"
+                  lengthAdjust="spacingAndGlyphs"
+                >
+                  LIKELION
+                </text>
+              </svg>
+            </h1>
+            <div class="edition">
+              <i></i> 15TH GENERATION
+            </div>
           </div>
-          <h1>
-            <span>LIKELION</span>
-            <span>
-              KWU{' '}
-              <em>
-                {cohort}
-                <sup>TH</sup>
-              </em>
-            </span>
-          </h1>
-          <p>광운대학교 IT 동아리, 멋쟁이사자처럼 {cohort}기</p>
-        </div>
-        <div class="base">
-          <a href="#about">
-            <span>
-              <ArrowDown size={18} />
-            </span>
-            SCROLL DOWN
-          </a>
-          <button id="motion" aria-label="애니메이션 재생" aria-pressed="true">
-            <span>
-              <Pause size={14} fill="currentColor" />
-              <Play size={14} fill="currentColor" />
-            </span>
-            MOTION
-          </button>
+          <div class="stage" aria-hidden="true">
+            <canvas></canvas>
+          </div>
+          <a
+            class="start"
+            href="#about"
+            aria-label="START 동아리 소개 보기"
+          ></a>
+          <div class="base">
+            <a href="#about">
+              <span>
+                <ArrowDown size={18} />
+              </span>
+              SCROLL DOWN
+            </a>
+            <button
+              id="motion"
+              aria-label="애니메이션 재생"
+              aria-pressed="true"
+            >
+              <span>
+                <Pause size={14} fill="currentColor" />
+                <Play size={14} fill="currentColor" />
+              </span>
+              MOTION
+            </button>
+          </div>
         </div>
       </section>
       <section id="about" class="block">
@@ -186,6 +207,45 @@ const { cohort, form, notice } = recruit
         ))}
       </section>
       <Projects />
+      <section class="block" id="team">
+        <h2>
+          Team<span>.</span>
+        </h2>
+        <div class="community">
+          <div>
+            <h3>{cohort}기 운영진</h3>
+            {team.length ? (
+              team.map((m) => (
+                <figure>
+                  <img loading="lazy" src={m.photo} alt={m.name} />
+                  <figcaption>
+                    {m.name} · {m.role}
+                  </figcaption>
+                </figure>
+              ))
+            ) : (
+              <div class="pending">
+                <span>준비 중</span>
+              </div>
+            )}
+          </div>
+          <div>
+            <h3>활동 사진</h3>
+            {gallery.length ? (
+              gallery.map((m) => (
+                <figure>
+                  <img loading="lazy" src={m.src} alt={m.caption} />
+                  <figcaption>{m.caption}</figcaption>
+                </figure>
+              ))
+            ) : (
+              <div class="pending">
+                <span>준비 중</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
       <section id="faq" class="block">
         <h2>
           FAQ<span>.</span>
@@ -206,11 +266,25 @@ const { cohort, form, notice } = recruit
           {cohort}기 모집 {form ? '진행 중' : '준비 중'}
         </div>
         <h2>
-          Join the Pride<span>.</span>
+          Join Us<span>.</span>
         </h2>
+        <dl>
+          <div>
+            <dt>모집 일정</dt>
+            <dd>{recruit.schedule || '준비 중'}</dd>
+          </div>
+          <div>
+            <dt>지원 자격</dt>
+            <dd>{recruit.eligibility || '준비 중'}</dd>
+          </div>
+          <div>
+            <dt>지원서</dt>
+            <dd>{form ? <a href={form}>지원하기 ↗</a> : '준비 중'}</dd>
+          </div>
+        </dl>
         <p>{notice}</p>
-        <a class="pill" href={form || instagram} target="_blank" rel="noopener">
-          {form ? cohort + '기 지원하기' : '공식 인스타그램 바로가기'}
+        <a class="pill" href={instagram} target="_blank" rel="noopener">
+          공식 인스타그램 바로가기
           <ArrowUpRight />
         </a>
       </section>

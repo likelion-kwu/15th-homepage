@@ -13,6 +13,15 @@ for (const [width, height] of [
     await page.goto('/')
     await page.evaluate(() => document.fonts.ready)
     expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width)
+    await expect(page.locator('#team .pending')).toHaveCount(2)
+    await expect(page.locator('#recruit dd')).toHaveText([
+      '준비 중',
+      '준비 중',
+      '준비 중',
+    ])
+    await page.locator('.start').click()
+    await expect(page).toHaveURL(/#about$/)
+    await page.locator('.brand').click()
     const motion = page.locator('#motion')
     await expect(motion).toHaveAttribute('aria-pressed', 'false')
     await motion.click()

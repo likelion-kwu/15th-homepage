@@ -13,11 +13,11 @@ npm run dev
 
 ## 모집 공고 게시
 
-[packages/content/index.ts](packages/content/index.ts)의 `recruit`에서 `notice`에 접수 기간과 선발 안내를 작성하고 `form`에 실제 지원서 HTTPS 주소를 넣습니다. 지원 자격과 세션 일정이 확정되면 같은 파일의 `faq`와 `tracks`도 업데이트하세요. 접수가 끝나면 `form`을 null로 돌리고 [index.astro](apps/web/src/pages/index.astro)의 모집 상태 문구와 공지를 마감 안내로 바꿉니다. 현재 사이트는 지원자 정보를 수집하지 않습니다.
+[packages/content/index.ts](packages/content/index.ts)의 `team`과 `gallery`에 운영진과 활동 사진을 추가합니다. `recruit`의 `schedule`과 `eligibility`에 일정과 지원 자격을, `notice`에 접수 기간과 선발 안내를 작성하고 `form`에 실제 지원서 HTTPS 주소를 넣습니다. 지원 자격과 세션 일정이 확정되면 같은 파일의 `faq`와 `tracks`도 업데이트하세요. 접수가 끝나면 `form`을 null로 돌리고 [index.astro](apps/web/src/pages/index.astro)의 모집 상태 문구와 공지를 마감 안내로 바꿉니다. 현재 사이트는 지원자 정보를 수집하지 않습니다.
 
 ## 구성
 
-- [apps/web](apps/web) — Astro 정적 페이지, Canvas 조명과 파티클, 프로젝트 대화상자. 전용 사자 이미지는 생성형 이미지 도구로 제작한 WebP입니다.
+- [apps/web](apps/web) — Astro 정적 페이지, Three.js로 만든 게임기와 스크롤 애니메이션, 프로젝트 대화상자. WebGL 2를 지원하지 않는 환경에서는 같은 모델을 렌더링한 console.webp를 표시합니다.
 - [packages/content](packages/content) — 파트, FAQ, 모집 정보와 기수별 프로젝트. 13기 프로젝트와 14기 중앙해커톤 자료는 [기존 홈페이지](https://github.com/likelion-kwu/14th-official-homepage-frontend/tree/6ec2a05)의 프로젝트 데이터와 매거진에서 가져왔습니다. 피싱가드의 중복 설명은 포스터 기준으로 수정했습니다.
 - [tests](tests) — 6개 화면 크기에서 탐색과 모션 설정, 기수 필터, 상세 보기, FAQ, 모집 링크를 검증합니다.
 
