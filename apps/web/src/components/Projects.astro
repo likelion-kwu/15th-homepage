@@ -1,0 +1,107 @@
+---
+import { projects } from '@kwu/content'
+import { ArrowUpRight, X } from 'lucide-astro'
+---
+
+<section id="projects" class="block">
+  <div class="row">
+    <h2>
+      Projects<span>.</span>
+    </h2>
+    <div class="filter">
+      {projects.map(({ year }, i) => (
+        <button
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          aria-controls={'group' + year}
+        >
+          {year}기
+        </button>
+      ))}
+    </div>
+  </div>
+  {projects.map(({ year, items }, i) => (
+    <div class="grid" id={'group' + year} hidden={i !== 0}>
+      {items.map(({ title, image, description, overview, activity, repo }) => (
+        <article>
+          <button aria-haspopup="dialog">
+            <div>
+              <img loading="lazy" src={image} alt="" />
+            </div>
+            <h3>
+              {title}
+              <ArrowUpRight />
+            </h3>
+            <p>{description}</p>
+          </button>
+          <dialog aria-label={title}>
+            <form method="dialog">
+              <button aria-label="닫기">
+                <X />
+              </button>
+            </form>
+            <img src={image} loading="lazy" alt={title + ' 프로젝트'} />
+            <div>
+              <small>
+                {year}기 · {activity}
+              </small>
+              <h3>{title}</h3>
+              <strong>{description}</strong>
+              <p>{overview}</p>
+              {repo && (
+                <a class="pill" href={repo} target="_blank" rel="noopener">
+                  GitHub <ArrowUpRight />
+                </a>
+              )}
+            </div>
+          </dialog>
+        </article>
+      ))}
+      {year === 14 && (
+        <aside>
+          <img
+            loading="lazy"
+            src="/team0.webp"
+            alt="14기 중앙해커톤 광운대학교 단체 사진"
+          />
+          <div>
+            <small>2026. 08. 25 &nbsp; / &nbsp; 중앙해커톤</small>
+            <h3>네 팀이 보낸 한 달, 애니멀 리그</h3>
+            <p>
+              7월 23일, 주제가 공개되자 광운대 네 팀은 도서관 스터디룸과
+              디스코드에 모였습니다. 세 팀은 AI로 일상의 건강을 챙기는 방법을,
+              한 팀은 국경을 넘어 협업하는 방법을 고민했어요.
+            </p>
+            <p>
+              피그마에서 기능을 정하고 API 오류를 잡는 사이 어느새 제출일이
+              다가왔습니다. 한 달간 만든 서비스를 들고 전국 80여 개 대학이 모인
+              해커톤에서 다른 학교 팀들과 개발 경험을 나눴어요.
+            </p>
+          </div>
+        </aside>
+      )}
+    </div>
+  ))}
+</section>
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('.filter button')
+  filters.forEach(
+    (btn) =>
+      (btn.onclick = () =>
+        filters.forEach((other) => {
+          other.setAttribute('aria-pressed', String(btn === other))
+          document.getElementById(
+            other.getAttribute('aria-controls')!,
+          )!.hidden = btn !== other
+        })),
+  )
+  document.querySelectorAll('dialog').forEach((dialog) => {
+    const trigger = dialog.previousElementSibling as HTMLButtonElement
+    trigger.onclick = () => {
+      dialog.showModal()
+      dialog.scrollTop = 0
+    }
+    dialog.onclick = (e) => {
+      if (e.target === dialog) dialog.close()
+    }
+  })
+</script>

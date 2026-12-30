@@ -1,0 +1,21 @@
+{
+  "name": "likelion-kwu",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @kwu/web",
+    "build": "npm run build -w @kwu/web",
+    "check": "npm run check -w @kwu/web",
+    "preview": "npm run preview -w @kwu/web",
+    "test": "playwright test",
+    "format": "prettier --write apps/web/src packages/content tests"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}
