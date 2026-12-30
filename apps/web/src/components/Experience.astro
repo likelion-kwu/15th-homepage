@@ -1,0 +1,84 @@
+﻿---
+const events = [
+  [
+    'Central Hackathon',
+    '중앙 해커톤',
+    '기획자, 디자이너, 개발자가 한 팀을 이뤄 서비스를 만들고 전국 대학의 멋사 팀들과 결과물을 공유합니다.',
+    '/team0.webp',
+  ],
+  [
+    'Study Sessions',
+    '파트별 세션',
+    '파트별로 기본기를 배우고 직접 만든 결과물을 함께 검토합니다.',
+  ],
+  [
+    'Ideathon',
+    '아이디어톤',
+    '캠퍼스와 일상에서 발견한 불편을 살펴보고 팀의 아이디어를 서비스로 구체화해 발표합니다.',
+  ],
+  [
+    'Joint Hackathon',
+    '권역별 연합해커톤',
+    '서울 권역의 다른 대학 멤버들과 팀을 꾸려 기획부터 구현까지 함께합니다.',
+  ],
+]
+---
+
+<section class="block" id="experience">
+  <div class="eyebrow">Why LIKELION</div>
+  <h2>We Experience</h2>
+  <div class="rolling" aria-hidden="true">
+    {events.map(([name], i) => (
+      <span hidden={i !== 0}>{name}</span>
+    ))}
+  </div>
+  <div class="event-layout">
+    <div class="photos">
+      {events.map(([, label, , src], i) => (
+        <figure hidden={i !== 0}>
+          {src ? (
+            <img
+              loading="lazy"
+              src={src}
+              alt="14기 중앙해커톤 광운대 단체 사진"
+            />
+          ) : (
+            <span>{label} · 사진 준비 중</span>
+          )}
+        </figure>
+      ))}
+    </div>
+    <div class="choices">
+      {events.map(([name, label, text], i) => (
+        <button aria-pressed={i === 0 ? 'true' : 'false'}>
+          <strong>{name}</strong>
+          <span>{label}</span>
+          <p>{text}</p>
+        </button>
+      ))}
+    </div>
+  </div>
+  <a class="more" href="/projects#magazine">
+    14기 중앙해커톤 기록 읽기 ↗
+  </a>
+</section>
+<script>
+  const buttons =
+    document.querySelectorAll<HTMLButtonElement>('.choices button')
+  const photos = document.querySelectorAll<HTMLElement>('.photos figure')
+  const titles = document.querySelectorAll<HTMLElement>('.rolling span')
+  buttons.forEach((b, i) => {
+    function select() {
+      if (b.getAttribute('aria-pressed') === 'true') return
+      buttons.forEach((button, k) => {
+        button.setAttribute('aria-pressed', String(i === k))
+        photos[k].hidden = titles[k].hidden = i !== k
+      })
+    }
+    b.onclick = select
+    b.onfocus = select
+    b.onpointerenter = (e) => {
+      if (e.pointerType === 'mouse') select()
+    }
+  })
+</script>

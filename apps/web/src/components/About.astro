@@ -1,8 +1,37 @@
 ---
+import Experience from './Experience.astro'
 const { full = false } = Astro.props
 ---
 
-<section id="about" class="block">
+<section class="intro" id="about">
+  <div class="statement">
+    <p>
+      BUILD TOGETHER,
+      <br />
+      GROW TOGETHER.
+    </p>
+    <img src="/mark.svg" width="150" height="119" alt="LIKELION" />
+    <strong>함께 만들고, 함께 성장합니다.</strong>
+  </div>
+  <div class="figures">
+    {[
+      [13, '활동 연수'],
+      [11947, '멋사 대학 출신 학생'],
+      [1634, '해커톤 최다 참여 인원'],
+      [97, '누적 참여 대학'],
+    ].map(([n, label], i) => (
+      <div>
+        <strong data-goal={n}>{Number(n).toLocaleString('en-US')}</strong>
+        {['년', '명', '명', '곳'][i]}
+        <p>{label}</p>
+      </div>
+    ))}
+  </div>
+  <p class="source">
+    멋쟁이사자처럼 대학 전체 · 광운대 14기 홈페이지 수록 기준
+  </p>
+</section>
+<section class="block paper" id="story">
   <div class="kicker">
     <i></i> ABOUT US
   </div>
@@ -24,23 +53,6 @@ const { full = false } = Astro.props
     alt=""
     loading="lazy"
   />
-  <div class="figures">
-    {[
-      [13, '활동 연수'],
-      [11947, '멋사 대학 출신 학생'],
-      [1634, '해커톤 최다 참여 인원'],
-      [97, '누적 참여 대학'],
-    ].map(([n, label], i) => (
-      <div>
-        <strong data-goal={n}>{Number(n).toLocaleString('en-US')}</strong>
-        {['년', '명', '명', '곳'][i]}
-        <p>{label}</p>
-      </div>
-    ))}
-  </div>
-  <p class="source">
-    멋쟁이사자처럼 대학 전체 · 광운대 14기 홈페이지 수록 기준
-  </p>
   {!full && (
     <a class="more" href="/about">
       동아리 소개와 활동 보기 ↗
@@ -74,41 +86,10 @@ const { full = false } = Astro.props
           </article>
         ))}
       </div>
-      <h3 class="activities">Activities</h3>
-      <div class="steps">
-        {[
-          [
-            '01',
-            '파트별 세션',
-            '각 파트의 기본기를 배우고 작은 과제로 직접 연습해요.',
-          ],
-          [
-            '02',
-            '아이디어톤',
-            '누구의 어떤 불편을 해결할지 정하고, 팀의 아이디어를 발표해요.',
-          ],
-          [
-            '03',
-            '중앙 해커톤',
-            '서로 다른 파트가 한 팀이 되어 기획부터 개발, 시연까지 함께해요.',
-          ],
-          [
-            '04',
-            '권역별 연합해커톤',
-            '서울 권역의 다른 대학 멤버들과 팀을 꾸려 서비스를 만들어요.',
-          ],
-        ].map(([num, title, detail]) => (
-          <article>
-            <small>{num} / 04</small>
-
-            <h3>{title}</h3>
-            <p>{detail}</p>
-          </article>
-        ))}
-      </div>
       <a class="more" href="/projects#magazine">
         14기 중앙해커톤 기록 읽기 ↗
       </a>
     </>
   )}
 </section>
+<Experience />

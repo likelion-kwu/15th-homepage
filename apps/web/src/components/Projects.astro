@@ -126,4 +126,20 @@ import { ArrowUpRight, X } from 'lucide-astro'
       if (e.target === dialog) dialog.close()
     }
   })
+  const target = location.hash.match(/^#item-(13|14)-(\d+)$/)
+  if (target) {
+    const [, year, index] = target
+    document
+      .querySelector<HTMLButtonElement>(
+        '.filter [aria-controls="group' + year + '"]',
+      )
+      ?.click()
+    const btn = document.querySelectorAll<HTMLButtonElement>(
+      '#group' + year + ' article > button',
+    )[Number(index)]
+    if (btn) {
+      btn.scrollIntoView({ block: 'center' })
+      btn.click()
+    }
+  }
 </script>

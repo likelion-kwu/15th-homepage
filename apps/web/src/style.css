@@ -8,7 +8,7 @@
   --side: 6.25vw;
   background: black;
   color: #fafafa;
-  font-family: 'Pretendard Variable', sans-serif;
+  font-family: 'SUIT Variable', sans-serif;
   scroll-behavior: auto;
   scroll-padding-top: 75px;
   word-break: keep-all;
@@ -97,7 +97,7 @@ summary:hover,
   background: var(--accent);
   border-radius: 50px;
   color: black;
-  font-weight: 750;
+  font-weight: 600;
   gap: 12px;
   padding: 13px 21px;
   letter-spacing: -0.03em;
@@ -185,18 +185,18 @@ h2 {
   text-transform: uppercase;
   margin-bottom: 40px;
 }
-#about h2 {
+#story h2 {
   font:
-    800 clamp(40px, 5.7vw, 96px)/1.16 'Pretendard Variable',
+    800 clamp(40px, 5.7vw, 96px)/1.16 'SUIT Variable',
     sans-serif;
   letter-spacing: -0.055em;
   margin: 40px 0 26px;
 }
-#about > p {
+#story > p {
   max-width: 650px;
   font-size: clamp(18px, 1.6vw, 26px);
 }
-#about,
+#story,
 #projects {
   background: #0c0c0c;
 }
@@ -418,11 +418,11 @@ footer a {
     grid-template-columns: 1fr;
   }
 }
-#about {
+#story {
   position: relative;
 }
 @media (max-width: 720px), (max-aspect-ratio: 4/5) {
-  #about > p {
+  #story > p {
     width: 100%;
   }
   .kicker {
@@ -537,7 +537,7 @@ footer a {
   justify-content: space-between;
   flex-wrap: wrap;
   font-size: clamp(11px, 1.05vw, 21px);
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: 0.025em;
 }
 .caption p {
@@ -658,8 +658,8 @@ dd {
   font-size: clamp(21px, 1.8vw, 32px);
 }
 h2 {
-  font-family: 'Pretendard Variable', sans-serif;
-  font-weight: 950;
+  font-family: 'SUIT Variable', sans-serif;
+  font-weight: 680;
   letter-spacing: -0.048em;
 }
 h2 .word,
@@ -910,25 +910,25 @@ header .pill {
 header .pill:hover {
   background: #ff7332;
 }
-#about,
+#story,
 #team {
   background: #fff;
   color: #101019;
 }
-#about {
+#story {
   text-align: center;
   padding-bottom: 8vw;
 }
-#about .kicker {
+#story .kicker {
   justify-content: center;
   color: #555668;
 }
-#about h2 {
-  font-weight: 850;
+#story h2 {
+  font-weight: 650;
   line-height: 1.08;
   font-size: clamp(40px, 6.4vw, 110px);
 }
-#about > p {
+#story > p {
   margin: auto;
   color: #575961;
   font-size: clamp(17px, 1.42vw, 22px);
@@ -1233,42 +1233,14 @@ nav [aria-current] {
   background: #ff6c27;
   color: black;
 }
-.figures,
-.values,
-.previews {
+.values {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
-  margin: 4vw auto 0;
-}
-.figures {
-  padding: 45px 0;
-  border-block: 1px solid #ddd;
-  color: #ff621d;
-  font-weight: 700;
-}
-.figures strong {
-  display: inline-block;
-  font-size: clamp(38px, 5.3vw, 86px);
-  letter-spacing: -0.065em;
-  color: #131323;
-  margin-right: 6px;
-  font-variant-numeric: tabular-nums;
-}
-.figures p,
-.values p,
-.showcase p {
-  color: #5c6070;
-}
-#about .source {
-  margin: 18px auto;
-  font-size: 14px;
-  color: #696977;
-}
-.values,
-.previews {
   grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
   text-align: left;
+}
+.values p {
+  color: #5c6070;
 }
 .values h3,
 .activities {
@@ -1388,8 +1360,7 @@ nav [aria-current] {
       translate: 0 22px;
     }
   }
-  .crew.visible,
-  .showcase.visible img {
+  .crew.visible {
     animation: unmask 1.1s cubic-bezier(0.2, 0.75, 0.25, 1) both;
   }
   @keyframes unmask {
@@ -1405,12 +1376,10 @@ nav [aria-current] {
   .values article.visible {
     animation: enter 0.7s both;
   }
-  .values article:nth-child(3),
-  .showcase.visible a:nth-child(2) img {
+  .values article:nth-child(3) {
     animation-delay: 0.13s;
   }
-  .values article:nth-child(4),
-  .showcase.visible a:nth-child(3) img {
+  .values article:nth-child(4) {
     animation-delay: 0.26s;
   }
   @supports (animation-timeline: scroll()) {

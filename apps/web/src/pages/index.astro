@@ -4,7 +4,7 @@ import Crane from '../components/Crane.astro'
 import About from '../components/About.astro'
 import Tracks from '../components/Tracks.astro'
 import { ArrowDown, Pause, Play } from 'lucide-astro'
-import { projects } from '@kwu/content'
+import Showcase from '../components/Showcase.astro'
 ---
 
 <Layout title="">
@@ -23,17 +23,22 @@ import { projects } from '@kwu/content'
             aria-hidden="true"
             fill="white"
           >
-            <path d="M0 0H32V90H133V116H0ZM143 0H175V116H143ZM189 0H221V45H244L300 0H344L273 56L346 116H299L244 70H221V116H189ZM352 0H489V25H384V46H483V69H384V91H489V116H352ZM501 0H533V90H634V116H501ZM644 0H676V116H644Z" />
+            <defs>
+              <linearGradient id="silver" x1="0" x2="1" y1="1" y2="0">
+                <stop stop-color="#859eff" />
+                <stop offset=".5" stop-color="#fff" />
+                <stop offset="1" stop-color="#e2ddff" />
+              </linearGradient>
+            </defs>
             <path
-              fill-rule="evenodd"
-              d="M727 0H808Q849 0 849 41V75Q849 116 808 116H727Q687 116 687 75V41Q687 0 727 0ZM740 26Q719 26 719 47V69Q719 90 740 90H796Q817 90 817 69V47Q817 26 796 26Z"
+              fill="none"
+              stroke="url(#silver)"
+              stroke-width="18"
+              d="M9 0V107H128 M151 0V116 M187 0V116 M189 58H230L306 7M230 58L306 109 M467 9H330V107H467 M331 58H460 M491 0V107H614 M636 0V116 M670 9H822V107H670Z M856 116V9H861L1006 107H1011V0"
             />
-            <path d="M861 116V0H897L989 78V0H1020V116H985L892 38V116Z" />
           </svg>
         </h1>
-        <div class="edition">
-          <i></i> 15TH GENERATION
-        </div>
+        <div class="edition">LIKELION KWU · 15TH GENERATION</div>
       </div>
 
       <a class="start" href="#about" aria-label="동아리 소개 보기"></a>
@@ -56,23 +61,7 @@ import { projects } from '@kwu/content'
   </section>
   <About />
   <Tracks />
-  <section class="block showcase">
-    <h2>
-      Projects<span>.</span>
-    </h2>
-    <div class="previews">
-      {projects[0].items.slice(0, 3).map((p) => (
-        <a href="/projects">
-          <img src={p.image} alt="" loading="lazy" />
-          <h3>{p.title} ↗</h3>
-          <p>{p.description}</p>
-        </a>
-      ))}
-    </div>
-    <a class="more" href="/projects">
-      프로젝트 전체 보기 ↗
-    </a>
-  </section>
+  <Showcase />
   <section class="block closing">
     <h2>
       Join Us<span>.</span>

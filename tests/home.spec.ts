@@ -1,4 +1,21 @@
 import { test, expect } from '@playwright/test'
+test('활동 사진 전환과 프로젝트 순환', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('.choices button').nth(1).click()
+  await expect(page.locator('.photos figure:visible')).toContainText(
+    '파트별 세션',
+  )
+  await page.locator('.rail').scrollIntoViewIfNeeded()
+  const center = page.locator('.slide[data-slot="0"] h3')
+  await expect(center).toHaveText('HEY')
+  await expect(center).toHaveText('Filaby', { timeout: 5500 })
+  await page.getByLabel('프로젝트 자동 재생').click()
+  await page.getByLabel('이전 프로젝트').click()
+  await page.getByLabel('이전 프로젝트').click()
+  await expect(center).toHaveText('알콩달콩')
+  await page.locator('.slide[data-slot="0"]').click()
+  await expect(page.getByRole('dialog', { name: '알콩달콩' })).toBeVisible()
+})
 test('집게 이동과 인형 관절', async ({ page }) => {
   await page.goto('/')
   const rig = page.locator('.rig')
