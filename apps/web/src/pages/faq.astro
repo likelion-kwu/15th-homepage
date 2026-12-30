@@ -1,4 +1,5 @@
 ---
+import Paragraph from '../components/Paragraph.astro'
 import Layout from '../components/Layout.astro'
 import { faq } from '@kwu/content'
 import { Plus } from 'lucide-astro'
@@ -15,7 +16,7 @@ import { Plus } from 'lucide-astro'
           {question}
           <Plus />
         </summary>
-        <p>{answer}</p>
+        <Paragraph text={answer} />
       </details>
     ))}
     <a class="more" href="/recruit">

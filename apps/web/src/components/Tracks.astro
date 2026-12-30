@@ -1,4 +1,5 @@
 ---
+import Paragraph from './Paragraph.astro'
 import { tracks, slugs } from '@kwu/content'
 import { Plus, ArrowUpRight } from 'lucide-astro'
 ---
@@ -17,7 +18,7 @@ import { Plus, ArrowUpRight } from 'lucide-astro'
         <Plus />
       </summary>
       <div class="info">
-        <p>{text}</p>
+        <Paragraph text={text} />
         <div class="skills">
           {skills.map((s) => (
             <label>{s}</label>

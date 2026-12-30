@@ -24,7 +24,6 @@ summary,
 h2,
 #story h2,
 .syllabus h2,
-.rolling,
 .statement p {
   font:
     660 clamp(36px, 4.15vw, 68px)/1.21 'SUIT Variable',
@@ -110,7 +109,8 @@ h1 svg {
 }
 .intro {
   padding: 0 7vw 10vw;
-  background: #101010;
+  background:
+    radial-gradient(ellipse at 50% 0%, #22234a 0%, transparent 45%), #090a19;
   text-align: center;
   color: white;
   overflow: hidden;
@@ -123,7 +123,7 @@ h1 svg {
   min-height: 85svh;
 }
 .statement p {
-  background: linear-gradient(105deg, white 30%, #888);
+  background: linear-gradient(105deg, white 30%, #b5bafa);
   background-clip: text;
   color: transparent;
   font-weight: 570;
@@ -154,10 +154,10 @@ h1 svg {
   font-weight: 500;
 }
 .figures > div:nth-child(odd) {
-  border-right: 1px solid #303030;
+  border-right: 1px solid #343755;
 }
 .figures > div:nth-child(-n + 2) {
-  border-bottom: 1px solid #303030;
+  border-bottom: 1px solid #343755;
 }
 .figures:after {
   content: '+';
@@ -177,7 +177,7 @@ h1 svg {
 .figures p,
 .source {
   font-size: clamp(13px, 1.14vw, 18px);
-  color: #bababa;
+  color: #bcbfdf;
   margin-top: 8px;
   font-weight: 410;
 }
@@ -188,8 +188,8 @@ h1 svg {
 #story,
 #experience,
 .showcase {
-  background: #f7f7f8;
-  color: #1f1f22;
+  background: #f6f6ff;
+  color: #191a36;
   border: none;
   padding-inline: max(8.3vw, calc((100vw - 1280px) / 2));
 }
@@ -211,7 +211,7 @@ h1 svg {
   width: 9px;
   height: 9px;
   margin-right: 8px;
-  background: #625bff;
+  background: #5355d8;
 }
 #experience h2,
 .showcase h2 {
@@ -219,8 +219,10 @@ h1 svg {
 }
 .rolling {
   overflow: hidden;
-  text-transform: uppercase;
-  min-height: 1.24em;
+  margin-top: 16px;
+  color: #5355d8;
+  font-size: 15px;
+  font-weight: 600;
 }
 .rolling span {
   display: block;
@@ -238,7 +240,7 @@ h1 svg {
   overflow: hidden;
   aspect-ratio: 2.12;
   border-radius: 20px;
-  background: #ededf0;
+  background: #e9eafd;
   color: #686870;
 }
 .photos img {
@@ -257,7 +259,7 @@ h1 svg {
 }
 .choices button {
   text-align: left;
-  color: #77777f;
+  color: #656786;
   transition: color 0.35s;
 }
 .choices strong {
@@ -269,7 +271,8 @@ h1 svg {
 }
 .choices span {
   font-size: 13px;
-  margin-left: 12px;
+  margin-right: 12px;
+  color: #5355d8;
 }
 .choices p {
   font-size: clamp(14px, 1.05vw, 17px);
@@ -278,12 +281,12 @@ h1 svg {
   color: inherit;
 }
 .choices [aria-pressed='true'] {
-  color: #16161a;
+  color: #171932;
 }
 .choices [aria-pressed='true'] strong:after {
   content: ' ↗';
   font-size: 0.65em;
-  color: #625bff;
+  color: #5355d8;
 }
 .showcase {
   text-align: center;
@@ -299,7 +302,7 @@ h1 svg {
   margin: auto;
   aspect-ratio: 1.58;
   touch-action: pan-y;
-  margin-bottom: 105px;
+  margin-bottom: 139px;
 }
 .slide {
   position: absolute;
@@ -363,7 +366,7 @@ h1 svg {
   gap: 12px;
 }
 .controls button {
-  border: 1px solid #ceced6;
+  border: 1px solid #c9cbe6;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -462,7 +465,6 @@ h1 svg {
     font-size: 12px;
   }
   .statement p,
-  .rolling,
   #experience h2 {
     font-size: 8vw;
   }
@@ -473,7 +475,7 @@ h1 svg {
   }
   .rail {
     width: 72vw;
-    margin-bottom: 118px;
+    margin-bottom: 148px;
   }
   .showcase > p {
     margin-bottom: 32px;
@@ -493,4 +495,43 @@ h1 svg {
   .figures strong {
     font-size: 9vw;
   }
+}
+
+#tracks,
+#faq {
+  background: linear-gradient(135deg, #20224b, #090a19 65%);
+}
+#projects,
+#team {
+  background: #f6f6ff;
+  color: #191a36;
+}
+.more,
+.switch a:not([aria-current]) {
+  background: #22254b;
+}
+#recruit {
+  background:
+    linear-gradient(#090a19ed, #282963b8),
+    url(/arcade.webp) center/cover;
+}
+#recruit .more {
+  background: #f6f6ff;
+  color: #181938;
+}
+footer {
+  background: #090a19;
+}
+
+#story .about-copy {
+  width: 100%;
+  max-width: none;
+  font-size: clamp(16px, 1.54vw, 22px);
+}
+.about-copy span {
+  display: block;
+  text-wrap: wrap;
+}
+#faq details p {
+  max-width: none;
 }

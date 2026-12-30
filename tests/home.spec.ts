@@ -16,36 +16,11 @@ test('활동 사진 전환과 프로젝트 순환', async ({ page }) => {
   await page.locator('.slide[data-slot="0"]').click()
   await expect(page.getByRole('dialog', { name: '알콩달콩' })).toBeVisible()
 })
-test('인형뽑기 이동, 투입, 하강', async ({ page }) => {
+test('접속 시 인형 선택', async ({ page }) => {
   await page.goto('/')
-  const c = page.locator('.playfield')
-  await expect(c).toHaveAttribute('data-held', '사자')
-  const x = async () => Number(await c.getAttribute('data-x'))
-  await expect.poll(x).toBeGreaterThan(0)
-  const initial = await x()
-  await page.mouse.move(100, 250)
-  expect(await x()).toBe(initial)
-  await page.getByLabel('오른쪽 이동').hover()
-  await page.mouse.down()
-  await expect.poll(x).toBeGreaterThan(initial + 30)
-  await page.mouse.up()
-  const released = await x()
-  await expect.poll(x).toBeGreaterThan(released + 2)
-  await page.locator('#coin').click()
-  await expect(c).toHaveAttribute('data-count', '7')
-  await c.evaluate((el) => {
-    const states: string[] = []
-    new MutationObserver(() => {
-      states.push(el.getAttribute('data-state')!)
-      el.setAttribute('data-observed', states.join(' '))
-    }).observe(el, { attributeFilter: ['data-state'] })
-  })
-  await page.locator('#lower').click()
-  await expect(c).toHaveAttribute(
-    'data-observed',
-    'descending closing lifting ready',
-    { timeout: 9000 },
-  )
+  await expect(page.locator('.prize')).toHaveAttribute('data-toy', /^[0-7]$/)
+  await expect(page.locator('#coin,#lower,.playfield')).toHaveCount(0)
+  await expect(page.locator('.rig')).toBeVisible()
 })
 for (const [width, height] of [
   [320, 640],
@@ -64,9 +39,10 @@ for (const [width, height] of [
     await page.locator('.start').click()
     await expect(page).toHaveURL(/#about$/)
     await page.locator('.brand').click()
-    await expect(
-      page.getByRole('button', { name: 'INSERT COIN' }),
-    ).toBeVisible()
+    const motion = page.locator('#motion')
+    await expect(motion).toHaveAttribute('aria-pressed', 'false')
+    await motion.click()
+    await expect(motion).toHaveAttribute('aria-pressed', 'true')
     async function go(name: string) {
       if (width <= 900) await page.locator('.menu').click()
       await page.locator('nav a[href="/' + name + '"]').click()

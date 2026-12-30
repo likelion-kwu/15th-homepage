@@ -107,7 +107,9 @@ summary:hover,
 }
 .menu,
 .menu svg + svg,
-.open .menu svg:first-child {
+.open .menu svg:first-child,
+#motion[aria-pressed='true'] svg + svg,
+#motion[aria-pressed='false'] svg:first-child {
   display: none;
 }
 [hidden] {
@@ -852,6 +854,33 @@ footer {
     ),
     radial-gradient(ellipse at 45% 112%, #4145ff, transparent 60%);
 }
+.rig {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: min(43svh, 44vw);
+  aspect-ratio: 1;
+  z-index: 1;
+  pointer-events: none;
+  translate: -50% 0;
+  transform-origin: 50% -18%;
+}
+.prize,
+.claw {
+  width: 100%;
+  position: absolute;
+  inset: 0;
+}
+.prize {
+  translate: 0 var(--rest, 0%);
+  filter: drop-shadow(0 12px 20px #04011e88);
+}
+.claw {
+  overflow: visible;
+}
+.finger {
+  transform: rotate(var(--open, 0deg));
+}
 .hero {
   bottom: 11%;
   z-index: 2;
@@ -903,7 +932,7 @@ header .pill:hover {
   margin: auto;
   color: #575961;
   font-size: clamp(17px, 1.42vw, 22px);
-  max-width: 620px;
+  max-width: none;
 }
 .crew {
   display: block;
@@ -997,6 +1026,10 @@ footer {
     object-fit: cover;
     height: 100%;
   }
+  .rig {
+    width: min(82vw, 43svh);
+    top: 24%;
+  }
   .start {
     inset-inline: 18%;
   }
@@ -1076,6 +1109,13 @@ footer {
 .machine {
   isolation: isolate;
 }
+.claw {
+  filter: drop-shadow(1px 3px 4px #01011880);
+}
+.prize {
+  transform-origin: 50% 14%;
+  transform: rotate(var(--swing, 0rad));
+}
 .subpage header {
   background: #080815f5;
 }
@@ -1113,13 +1153,12 @@ nav [aria-current] {
   max-width: none;
 }
 .info p {
-  max-width: 680px;
+  max-width: none;
 }
 .skills label {
   margin: 0;
 }
 .skills .more,
-.closing .more,
 .switch [aria-current] {
   margin: 0;
   background: white;
@@ -1168,12 +1207,6 @@ nav [aria-current] {
   object-fit: cover;
   border-radius: 16px;
 }
-.closing {
-  text-align: center;
-  background:
-    linear-gradient(#080815cc, #080815af),
-    url(/arcade.webp) center/cover;
-}
 #recruit .more {
   margin: 20px auto;
 }
@@ -1190,7 +1223,7 @@ nav [aria-current] {
   margin: 20px 0;
 }
 .syllabus > p {
-  max-width: 640px;
+  max-width: none;
 }
 .switch {
   margin: 34px 0 70px;
@@ -1211,7 +1244,7 @@ nav [aria-current] {
   margin: 0 0 18px;
 }
 .chapter p {
-  max-width: 780px;
+  max-width: none;
 }
 .chapter small {
   font-size: clamp(20px, 3vw, 52px);

@@ -1,0 +1,21 @@
+﻿---
+interface Props {
+  text: string
+}
+const { text } = Astro.props
+const sentences = text.trim().split(/(?<=[.!?])\s+/u)
+---
+
+<p>
+  {sentences.map((sentence) => (
+    <span class="sentence">{sentence}</span>
+  ))}
+</p>
+<style>
+  .sentence {
+    display: block;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: wrap;
+  }
+</style>

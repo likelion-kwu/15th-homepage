@@ -1,0 +1,35 @@
+---
+import { recruit, instagram } from '@kwu/content'
+import { ArrowUpRight } from 'lucide-astro'
+const { cohort, form, notice } = recruit
+---
+
+<section id="recruit" class="block">
+  <div class="kicker">
+    <i></i>
+    {cohort}기 모집 {form ? '진행 중' : '준비 중'}
+  </div>
+  <h2>
+    Join Us<span>.</span>
+  </h2>
+  <dl>
+    <div>
+      <dt>모집 일정</dt>
+      <dd>{recruit.schedule || '준비 중'}</dd>
+    </div>
+    <div>
+      <dt>지원 자격</dt>
+      <dd>{recruit.eligibility || '준비 중'}</dd>
+    </div>
+    <div>
+      <dt>지원서</dt>
+      <dd>{form ? <a href={form}>지원하기 ↗</a> : '준비 중'}</dd>
+    </div>
+  </dl>
+  <p>{notice}</p>
+  <a class="pill" href={instagram} target="_blank" rel="noopener">
+    공식 인스타그램 바로가기
+    <ArrowUpRight />
+  </a>
+  <slot />
+</section>
